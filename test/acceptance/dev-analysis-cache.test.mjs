@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import path from 'node:path';
 import { readFile, rename, rm, stat, utimes, symlink } from 'node:fs/promises';
 import { analyzeDevProject, createDevProjectCache, transformDevSource } from '../../dist/dev-transform.js';
@@ -8,6 +10,7 @@ import { resolveDevOptions } from '../../dist/dev-options.js';
 import { createDevAnalysisClient } from '../../dist/dev-analysis-client.js';
 import { createDevInputTracker } from '../../dist/dev-project-cache.js';
 import { fixture, put } from '../helpers/dev-fixture.mjs';
+import { analyzeAndTransform } from '../helpers/dev-fresh-analysis.mjs';
 const names=a=>a.targets.map(t=>`${t.locator.module}#${t.locator.namePath.join('.')}`);
 test('authored module admission rechecks edits and does not admit nonexistent generated modules',async t=>{
   const root=await fixture(t,{'src/a.js':'export function a(){console.log("excluded");}'});
@@ -229,4 +232,52 @@ await closing;
 await pending;
 process.stdout.write('all workers closed');`;
   assert.equal(execFileSync(process.execPath, ['--input-type=module', '--eval', script], {timeout:15000, encoding:'utf8', stdio:'pipe'}), 'all workers closed');
+});
+
+test('facts reused between edits never change the result of a fresh process', async t => {
+  const helper="export const unit=2; export function helper(n){return n*unit;}";
+  const main="import {helper} from './helper.js'; import {safe} from 'tiny'; import {lookup} from './data.js';\nexport function main(n){return helper(safe(n));}\nexport function stamped(n){const at=()=>Date.now();return n+at();}\nexport async function found(n){return await lookup(n);}";
+  const root=await fixture(t,{
+    'src/main.js':main,'src/helper.js':helper,'src/data.js':'export async function lookup(n){console.log(n);return n;}','src/barrel.js':"export * from './helper.js';",
+    'src/uses-barrel.js':"import {helper} from './barrel.js'; const table={a:1}; export function viaBarrel(n){return helper(n)+table.a;}",
+    'src/loads.js':"const started=process.env.MODE; let count=0; export function counted(n){count++;return n+count;} export function mode(){return started;}",
+    'node_modules/tiny/package.json':'{"name":"tiny","version":"1.0.0","type":"module","exports":"./safe.js"}',
+    'node_modules/tiny/safe.js':'export function safe(n){return n+1;}','node_modules/tiny/unsafe.js':'export function safe(n){console.log(n);return n;}',
+  });
+  const base=resolveDevOptions(),declared=resolveDevOptions({effects:{external:['./src/data.js#lookup']}});
+  const steps=[
+    ['start'],
+    ['change a body',()=>put(root,'src/helper.js',helper.replace('n*unit','n*unit+1'))],
+    ['make a body unsafe',()=>put(root,'src/helper.js',helper.replace('return','console.log(n);return'))],
+    ['undo',()=>put(root,'src/helper.js',helper)],
+    ['make a constant writable',()=>put(root,'src/helper.js',`${helper.replace('const unit','let unit')} export function set(n){unit=n;}`)],
+    ['undo again',()=>put(root,'src/helper.js',helper)],
+    ['add an import',()=>put(root,'src/helper.js',`import {extra} from './extra.js'; ${helper.replace('n*unit','extra(n)*unit')}`)],
+    ['add the file it names',()=>put(root,'src/extra.js','export function extra(n){return n+Math.random();}')],
+    ['shadow it with an effect at load',()=>put(root,'src/extra.js','console.log("load"); export function extra(n){return n;}')],
+    ['delete that file',()=>rm(path.join(root,'src/extra.js'))],
+    ['remove the import',()=>put(root,'src/helper.js',helper)],
+    ['change a package entry',()=>put(root,'node_modules/tiny/package.json','{"name":"tiny","version":"1.0.0","type":"module","exports":"./unsafe.js"}')],
+    ['edit the package source',()=>put(root,'node_modules/tiny/unsafe.js','export function safe(n){return n+2;}')],
+    ['change the options',()=>{},declared],
+    ['edit under those options',()=>put(root,'src/main.js',main.replace('return n+at()','return at()+n'))],
+    ['restore the options',()=>{},base],
+    ['restore the source',()=>put(root,'src/main.js',main)],
+  ];
+  const run=promisify(execFile),dist=fileURLToPath(new URL('../../dist/',import.meta.url)),fresh=fileURLToPath(new URL('../helpers/dev-fresh-analysis.mjs',import.meta.url));
+  let options=base;const seen=new Map();
+  for(const [name,edit,next] of steps) {
+    await edit?.();options=next??options;
+    // The dev server starts a new project cache for each edit; only facts about parsed files outlive it.
+    const reused=['node','browser'].map(environment=>analyzeAndTransform(createDevProjectCache(root,options),{root,options,environment}));
+    const reference=await Promise.all(['node','browser'].map(environment=>run(process.execPath,[fresh,JSON.stringify({root,options,environment,dist})],{maxBuffer:32*1024*1024})));
+    for(const [index,environment] of ['node','browser'].entries())assert.equal(reused[index],reference[index].stdout,`${name} (${environment})`);
+    seen.set(name,reused.join('\n'));
+  }
+  const targets=name=>names(JSON.parse(seen.get(name).split('\n')[0]).analysis);
+  assert.ok(targets('start').includes('src/main.js#main'));
+  for(const name of ['make a body unsafe','make a constant writable','add an import','shadow it with an effect at load','delete that file','change a package entry'])assert.ok(!targets(name).includes('src/main.js#main'),name);
+  for(const name of ['change a body','undo','add the file it names','remove the import','edit the package source'])assert.ok(targets(name).includes('src/main.js#main'),name);
+  assert.ok(!targets('edit the package source').includes('src/main.js#found'));assert.ok(targets('change the options').includes('src/main.js#found'),'declaring a call changes what qualifies');
+  assert.equal(seen.get('undo'),seen.get('start'));assert.equal(seen.get('undo again'),seen.get('start'));
 });

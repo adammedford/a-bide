@@ -70,10 +70,11 @@ function transformProject(project: DevProject, options: DevTransformOptions): De
   let file = path.resolve(realpathSync.native(options.root), options.id.split("?", 1)[0]!);
   try { file = realpathSync.native(file); } catch { /* new, not-yet-saved source overlay */ }
   const module = project.modules.get(file);
+  const moduleName = module ? path.relative(realpathSync.native(options.root), module.file).split(path.sep).join("/") : "";
   const targets = project.functions.filter((candidate) => candidate.module === module && candidate.instrument && candidate.problems.size === 0);
   const analysis = {
     targets: targets.map(({ locator, replayExport, requires, node }) => ({ locator, replayExport, ...(requires ? { requires } : {}), ...parameterBindings(node) })),
-    diagnostics: project.analysis.diagnostics.filter((diagnostic) => diagnostic.locator?.module === (module ? path.relative(realpathSync.native(options.root), module.file).split(path.sep).join("/") : "")),
+    diagnostics: project.analysis.diagnostics.filter((diagnostic) => diagnostic.locator?.module === moduleName),
     sourceGraphDigest: project.analysis.sourceGraphDigest,
   };
   // Recording leaves imports alone; replay must never reach a declared external,
