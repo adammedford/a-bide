@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-26T17:36:37.482Z",
+  "node": "22.19.0",
+  "builds": {
+    "old": {
+      "dev-analysis.js": "981212485bfded55f1bd7d15ea156aa496c809cf1ac7f1d6e5da2c801ced2227",
+      "dev-transform.js": "20088d071de98dcf82d235233b840915a72bba979791ec6f4408039f01fda9b8",
+      "dev-project-cache.js": "cc61421424a0fc7768cebd8c5100b66d69159908676925e4612d172366899e9a"
+    },
+    "new": {
+      "dev-analysis.js": "8800b6fd57e54e9a64c03ddc141fb1db1c0adf0027b72c9a089959c90bae808c",
+      "dev-transform.js": "0997efc17495c03b696ebb87cd274e60daa0a37f5c92f1fc1d076570d606f8a9",
+      "dev-project-cache.js": "89033370c293560314b27c3b3e629b078facc8327ebb346301bb8cf29d3cf9e1"
+    }
+  },
+  "steps": [
+    {
+      "name": "start",
+      "environment": "node",
+      "identical": true,
+      "targets": 42,
+      "diagnostics": 1627,
+      "transformed": 26,
+      "bytes": 1506379,
+      "sha256": "1536e179d6a628127f9558de69d9b46215e87ef6078261da9b1d563782f91b8b"
+    },
+    {
+      "name": "start",
+      "environment": "browser",
+      "identical": true,
+      "targets": 28,
+      "diagnostics": 1644,
+      "transformed": 14,
+      "bytes": 935989,
+      "sha256": "bb2bafbd6094d8b5d968c4d384b20b31fad9bf673ea288123d6ddaa41f48bbe8"
+    },
+    {
+      "name": "change visible text",
+      "environment": "node",
+      "identical": true,
+      "targets": 42,
+      "diagnostics": 1627,
+      "transformed": 26,
+      "bytes": 1506449,
+      "sha256": "6a9808f971e2f0956f9775c49ab16ae7830bd217ff475c63be8b52f1595c2a37"
+    },
+    {
+      "name": "change visible text",
+      "environment": "browser",
+      "identical": true,
+      "targets": 28,
+      "diagnostics": 1644,
+      "transformed": 14,
+      "bytes": 936059,
+      "sha256": "e5bd7f998c61575496bc1ef2ea1f8a2deb1e808a07469d5a03308c6553e85c41"
+    },
+    {
+      "name": "undo",
+      "environment": "node",
+      "identical": true,
+      "targets": 42,
+      "diagnostics": 1627,
+      "transformed": 26,
+      "bytes": 1506379,
+      "sha256": "1536e179d6a628127f9558de69d9b46215e87ef6078261da9b1d563782f91b8b"
+    },
+    {
+      "name": "undo",
+      "environment": "browser",
+      "identical": true,
+      "targets": 28,
+      "diagnostics": 1644,
+      "transformed": 14,
+      "bytes": 935989,
+      "sha256": "bb2bafbd6094d8b5d968c4d384b20b31fad9bf673ea288123d6ddaa41f48bbe8"
+    },
+    {
+      "name": "change a function body",
+      "environment": "node",
+      "identical": true,
+      "targets": 42,
+      "diagnostics": 1627,
+      "transformed": 26,
+      "bytes": 1506603,
+      "sha256": "390d15bec9bcee41acae3609e02b6430b2d86ca6082cadc3c009fe2834201d43"
+    },
+    {
+      "name": "change a function body",
+      "environment": "browser",
+      "identical": true,
+      "targets": 28,
+      "diagnostics": 1644,
+      "transformed": 14,
+      "bytes": 936213,
+      "sha256": "6f463e54998d164dc69f03cb2c8b5655dde861f9a2773a5dc726436c31a06476"
+    },
+    {
+      "name": "make a function unsafe",
+      "environment": "node",
+      "identical": true,
+      "targets": 42,
+      "diagnostics": 1627,
+      "transformed": 26,
+      "bytes": 1506519,
+      "sha256": "22523aee5fb818f8d785f03035eb7708c7a2902066cc69220a9756462ffae04d"
+    },
+    {
+      "name": "make a function unsafe",
+      "environment": "browser",
+      "identical": true,
+      "targets": 28,
+      "diagnostics": 1644,
+      "transformed": 14,
+      "bytes": 936129,
+      "sha256": "5bcbc8529d6d32930c9733ac86417b9a50b9d0c8baa01096c509d647893eafa7"
+    },
+    {
+      "name": "add an import of a missing file",
+      "environment": "node",
+      "identical": true,
+      "targets": 42,
+      "diagnostics": 1629,
+      "transformed": 26,
+      "bytes": 1508521,
+      "sha256": "c61ba9241fba4606517f4be8fa77af831155af163afb5bc9726d0d8f469addc1"
+    },
+    {
+      "name": "add an import of a missing file",
+      "environment": "browser",
+      "identical": true,
+      "targets": 28,
+      "diagnostics": 1646,
+      "transformed": 14,
+      "bytes": 937637,
+      "sha256": "72da884eec7c3a7cc5e60b206348139befcaf536a8a052642a37c41bc72821db"
+    },
+    {
+      "name": "add that file",
+      "environment": "node",
+      "identical": true,
+      "targets": 43,
+      "diagnostics": 1627,
+      "transformed": 27,
+      "bytes": 1508525,
+      "sha256": "6e08413cba3b8c1c34d57ec609bab7d74b1e7a2d6146d64a6dd20b2c8a068793"
+    },
+    {
+      "name": "add that file",
+      "environment": "browser",
+      "identical": true,
+      "targets": 29,
+      "diagnostics": 1644,
+      "transformed": 15,
+      "bytes": 938138,
+      "sha256": "38bf9da05012720f5293edd4129b0f4a336bda501b27bd925a5c4c86de64434b"
+    },
+    {
+      "name": "give it an effect at load",
+      "environment": "node",
+      "identical": true,
+      "targets": 17,
+      "diagnostics": 1689,
+      "transformed": 8,
+      "bytes": 782746,
+      "sha256": "16cb11bd1ca157103b93197f39ef702b933e72f8b8476cef0292f1dda49fcdde"
+    },
+    {
+      "name": "give it an effect at load",
+      "environment": "browser",
+      "identical": true,
+      "targets": 17,
+      "diagnostics": 1683,
+      "transformed": 8,
+      "bytes": 775936,
+      "sha256": "0850c1a5394b98a17baa4b285572baa37f8aafed82a7148bdce2f6855d0c2598"
+    },
+    {
+      "name": "delete it",
+      "environment": "node",
+      "identical": true,
+      "targets": 42,
+      "diagnostics": 1629,
+      "transformed": 26,
+      "bytes": 1508521,
+      "sha256": "c61ba9241fba4606517f4be8fa77af831155af163afb5bc9726d0d8f469addc1"
+    },
+    {
+      "name": "delete it",
+      "environment": "browser",
+      "identical": true,
+      "targets": 28,
+      "diagnostics": 1646,
+      "transformed": 14,
+      "bytes": 937637,
+      "sha256": "72da884eec7c3a7cc5e60b206348139befcaf536a8a052642a37c41bc72821db"
+    },
+    {
+      "name": "remove the import",
+      "environment": "node",
+      "identical": true,
+      "targets": 42,
+      "diagnostics": 1627,
+      "transformed": 26,
+      "bytes": 1506379,
+      "sha256": "1536e179d6a628127f9558de69d9b46215e87ef6078261da9b1d563782f91b8b"
+    },
+    {
+      "name": "remove the import",
+      "environment": "browser",
+      "identical": true,
+      "targets": 28,
+      "diagnostics": 1644,
+      "transformed": 14,
+      "bytes": 935989,
+      "sha256": "bb2bafbd6094d8b5d968c4d384b20b31fad9bf673ea288123d6ddaa41f48bbe8"
+    },
+    {
+      "name": "change a package entry",
+      "environment": "node",
+      "identical": true,
+      "targets": 40,
+      "diagnostics": 1653,
+      "transformed": 25,
+      "bytes": 1492652,
+      "sha256": "46cccc1791e11f493121ced8b1d6900e78d55da4faa2dfcf201276cafe9d5b4b"
+    },
+    {
+      "name": "change a package entry",
+      "environment": "browser",
+      "identical": true,
+      "targets": 26,
+      "diagnostics": 1670,
+      "transformed": 13,
+      "bytes": 921199,
+      "sha256": "f0478a8c0d9db9adb4c77d272775219b48e0d1a0fdeabce96cd3a7112c5d52d3"
+    },
+    {
+      "name": "restore the package",
+      "environment": "node",
+      "identical": true,
+      "targets": 42,
+      "diagnostics": 1627,
+      "transformed": 26,
+      "bytes": 1506379,
+      "sha256": "1536e179d6a628127f9558de69d9b46215e87ef6078261da9b1d563782f91b8b"
+    },
+    {
+      "name": "restore the package",
+      "environment": "browser",
+      "identical": true,
+      "targets": 28,
+      "diagnostics": 1644,
+      "transformed": 14,
+      "bytes": 935989,
+      "sha256": "bb2bafbd6094d8b5d968c4d384b20b31fad9bf673ea288123d6ddaa41f48bbe8"
+    },
+    {
+      "name": "change the configuration",
+      "environment": "node",
+      "identical": true,
+      "targets": 17,
+      "diagnostics": 1823,
+      "transformed": 8,
+      "bytes": 916437,
+      "sha256": "41530b51768eaae00a8370c39de008539036972ec13fe49b59067b3c77ba3319"
+    },
+    {
+      "name": "change the configuration",
+      "environment": "browser",
+      "identical": true,
+      "targets": 17,
+      "diagnostics": 1814,
+      "transformed": 8,
+      "bytes": 905092,
+      "sha256": "2e607e42fbbff51d789d98728f010990b63ca3461093cd90edee9964369e80a5"
+    },
+    {
+      "name": "restore the configuration",
+      "environment": "node",
+      "identical": true,
+      "targets": 42,
+      "diagnostics": 1627,
+      "transformed": 26,
+      "bytes": 1506379,
+      "sha256": "1536e179d6a628127f9558de69d9b46215e87ef6078261da9b1d563782f91b8b"
+    },
+    {
+      "name": "restore the configuration",
+      "environment": "browser",
+      "identical": true,
+      "targets": 28,
+      "diagnostics": 1644,
+      "transformed": 14,
+      "bytes": 935989,
+      "sha256": "bb2bafbd6094d8b5d968c4d384b20b31fad9bf673ea288123d6ddaa41f48bbe8"
+    }
+  ]
+}

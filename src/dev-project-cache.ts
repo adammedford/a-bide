@@ -1,7 +1,7 @@
 import { lstatSync, readFileSync, statSync, type BigIntStats } from "node:fs";
 import path from "node:path";
 
-interface Input { stat: BigIntStats | undefined; isFile: boolean; isDirectory: boolean; missingParent?: string; text?: string }
+interface Input { stat: BigIntStats | undefined; isFile: boolean; isDirectory: boolean; missingParent?: string; text?: string; json?: { value: unknown } }
 
 /** Files, directories and failed resolution probes all belong to a snapshot.
  * ctime and inode catch replacements and edits whose mtime was restored. The
@@ -43,12 +43,15 @@ export function createDevInputTracker() {
     }
     return value;
   }
+  function read(file: string): string {
+    const value = input(file);
+    return value.text ??= readFileSync(file, "utf8");
+  }
   return {
     track(file: string): void { input(file); },
-    read(file: string): string {
-      const value = input(file);
-      return value.text ??= readFileSync(file, "utf8");
-    },
+    read,
+    /** Parsed contents, shared by every caller of this snapshot, so not to be changed. Throws like `JSON.parse`. */
+    json(file: string): unknown { return (input(file).json ??= { value: JSON.parse(read(file)) as unknown }).value; },
     isFile(file: string): boolean { return input(file).isFile; },
     isCurrent(): boolean {
       for (const [file, before] of inputs) if (!before.missingParent && !unchanged(before.stat, stat(file))) return false;
