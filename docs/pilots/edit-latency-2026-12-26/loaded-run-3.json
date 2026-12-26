@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T22:47:00.323Z",
+  "pairs": 5,
+  "sourceRevision": "8473afd804b66dba6a23f317908dc35d1535e90d",
+  "measurement": "cold browser page, seeded search navigation, edit to heading visible, timed in the page",
+  "cachePolicy": "remove Vite dependency cache before each fresh server and browser",
+  "environment": {
+    "node": "22.19.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M4 Pro"
+  },
+  "runnerSha256": "52037f7c095a74ee942d5bebb1fb72ac37636dfa3e999f8d6520f10f649ccbf1",
+  "source": {
+    "packageJsonSha256": "499078b4d8092faddc3ab89b398758cb55d3824b34e23806f33c3660f51597c7",
+    "lockfileSha256": "143cea0291eb245f1bf241f06e74dfd862f87e681ef80a7ecbd64387647b5c51"
+  },
+  "runs": [
+    {
+      "pair": 0,
+      "mode": "disabled",
+      "status": "passed",
+      "port": 56273,
+      "hostBusyPercent": 24,
+      "loadAverage": 4.59716796875,
+      "coldPageMs": 4460.5782500000005,
+      "navigationMs": 223.35766700000022,
+      "visibleHmrMs": 412,
+      "cleanup": {
+        "ownedGroupExited": true
+      }
+    },
+    {
+      "pair": 0,
+      "mode": "enabled",
+      "status": "passed",
+      "port": 56752,
+      "hostBusyPercent": 23.3,
+      "loadAverage": 4.41845703125,
+      "coldPageMs": 5712.332707999998,
+      "navigationMs": 305.2773750000015,
+      "visibleHmrMs": 1840,
+      "recordingBlocks": 8,
+      "cleanup": {
+        "ownedGroupExited": true
+      }
+    },
+    {
+      "pair": 1,
+      "mode": "enabled",
+      "status": "passed",
+      "port": 57832,
+      "hostBusyPercent": 21.6,
+      "loadAverage": 4.50927734375,
+      "coldPageMs": 5862.667125000004,
+      "navigationMs": 286.79666699999507,
+      "visibleHmrMs": 1840,
+      "recordingBlocks": 8,
+      "cleanup": {
+        "ownedGroupExited": true
+      }
+    },
+    {
+      "pair": 1,
+      "mode": "disabled",
+      "status": "passed",
+      "port": 58894,
+      "hostBusyPercent": 23.5,
+      "loadAverage": 5.3486328125,
+      "coldPageMs": 4330.297832999997,
+      "navigationMs": 203.872583999997,
+      "visibleHmrMs": 430,
+      "cleanup": {
+        "ownedGroupExited": true
+      }
+    },
+    {
+      "pair": 2,
+      "mode": "disabled",
+      "status": "passed",
+      "port": 59331,
+      "hostBusyPercent": 21.8,
+      "loadAverage": 5.1953125,
+      "coldPageMs": 4393.7767500000045,
+      "navigationMs": 209.79550000000017,
+      "visibleHmrMs": 425,
+      "cleanup": {
+        "ownedGroupExited": true
+      }
+    },
+    {
+      "pair": 2,
+      "mode": "enabled",
+      "status": "passed",
+      "port": 59831,
+      "hostBusyPercent": 25.9,
+      "loadAverage": 5.33935546875,
+      "coldPageMs": 5505.130249999995,
+      "navigationMs": 410.6464159999887,
+      "visibleHmrMs": 1880,
+      "recordingBlocks": 8,
+      "cleanup": {
+        "ownedGroupExited": true
+      }
+    },
+    {
+      "pair": 3,
+      "mode": "enabled",
+      "status": "passed",
+      "port": 60930,
+      "hostBusyPercent": 19.9,
+      "loadAverage": 4.84375,
+      "coldPageMs": 5772.9647079999995,
+      "navigationMs": 320.6162079999922,
+      "visibleHmrMs": 1887,
+      "recordingBlocks": 8,
+      "cleanup": {
+        "ownedGroupExited": true
+      }
+    },
+    {
+      "pair": 3,
+      "mode": "disabled",
+      "status": "passed",
+      "port": 61902,
+      "hostBusyPercent": 25.5,
+      "loadAverage": 4.9443359375,
+      "coldPageMs": 4371.471665999998,
+      "navigationMs": 205.0702500000043,
+      "visibleHmrMs": 405,
+      "cleanup": {
+        "ownedGroupExited": true
+      }
+    },
+    {
+      "pair": 4,
+      "mode": "disabled",
+      "status": "passed",
+      "port": 62323,
+      "hostBusyPercent": 27.5,
+      "loadAverage": 4.8662109375,
+      "coldPageMs": 4391.689708999998,
+      "navigationMs": 207.98941700000432,
+      "visibleHmrMs": 432,
+      "cleanup": {
+        "ownedGroupExited": true
+      }
+    },
+    {
+      "pair": 4,
+      "mode": "enabled",
+      "status": "passed",
+      "port": 62761,
+      "hostBusyPercent": 24.2,
+      "loadAverage": 6.23779296875,
+      "coldPageMs": 5685.224833,
+      "navigationMs": 315.4512919999979,
+      "visibleHmrMs": 2005,
+      "recordingBlocks": 8,
+      "cleanup": {
+        "ownedGroupExited": true
+      }
+    }
+  ],
+  "comparison": {
+    "coldPageMs": {
+      "disabledMedianMs": 4391.689708999998,
+      "enabledMedianMs": 5712.332707999998,
+      "overheadMs": 1320.6429989999997,
+      "ratio": 1.3007140956005097
+    },
+    "navigationMs": {
+      "disabledMedianMs": 207.98941700000432,
+      "enabledMedianMs": 315.4512919999979,
+      "overheadMs": 107.4618749999936,
+      "ratio": 1.5166699178737126
+    },
+    "visibleHmrMs": {
+      "disabledMedianMs": 425,
+      "enabledMedianMs": 1880,
+      "overheadMs": 1455,
+      "ratio": 4.423529411764706
+    }
+  }
+}

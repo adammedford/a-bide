@@ -11,6 +11,9 @@ const acceptanceFiles = [
   "test/acceptance/dev-analysis-cache.test.mjs",
   "test/acceptance/dev-conformance.test.mjs",
   "test/acceptance/dev-diagnostics.test.mjs",
+  "test/acceptance/dev-externals.test.mjs",
+  "test/acceptance/dev-loader.test.mjs",
+  "test/acceptance/dev-requests.test.mjs",
   "test/acceptance/dev-replay-environment.test.mjs",
   "test/acceptance/dev-pilots.test.mjs",
   "test/acceptance/pilot-human-review.test.mjs",
@@ -69,6 +72,7 @@ const browserFiles = new Set([
   "test/acceptance/dev-artifacts.test.mjs",
   "test/acceptance/dev-conformance.test.mjs",
   "test/acceptance/dev-integration.test.mjs",
+  "test/acceptance/dev-pilots.test.mjs",
   "test/acceptance/dev-reporting.test.mjs",
 ]);
 assertAcceptanceManifest();

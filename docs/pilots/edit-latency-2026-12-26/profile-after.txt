@@ -1,0 +1,9 @@
+edit 0 visible+1639 hot+114 invalidated+117 config+123 analyzed+991 reload+1024 newdoc +1637 transforms 25 slowest 13 last+1592
+   transform wait: union 240 first+1050 node 25 browser 0
+   plain reload, nothing invalidated: response 52
+edit 1 visible+1492 hot+99 invalidated+99 config+103 analyzed+866 reload+898 newdoc +1489 transforms 26 slowest 11 last+1502
+   transform wait: union 247 first+921 node 25 browser 1
+   plain reload, nothing invalidated: response 56
+edit 2 visible+1405 hot+59 invalidated+59 config+64 analyzed+772 reload+805 newdoc +1402 transforms 25 slowest 11 last+1359
+   transform wait: union 241 first+831 node 25 browser 0
+   plain reload, nothing invalidated: response 54
