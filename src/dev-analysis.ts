@@ -101,7 +101,7 @@ class DevProblems extends Set<string> {
 }
 
 const builtins = new Set(builtinModules.map((name) => name.replace(/^node:/, "")));
-const ignoredDirectories = new Set(["node_modules", ".git", ".replaylock", ".unlazy", "dist", "coverage", ".vite", ".next"]);
+const ignoredDirectories = new Set(["node_modules", ".git", ".a-bide", ".replaylock", ".unlazy", "dist", "coverage", ".vite", ".next"]);
 const coveredFindingCodes = new Set(["CLOCK_ACCESS", "RANDOMNESS", "IO", "ENVIRONMENT_DEPENDENCE", "LOCALE_DEPENDENCE"]);
 /**
  * What trust in a package export never waives. Trust stands in for code analysis
@@ -519,7 +519,7 @@ export function buildDevProject(rootInput: string, options: ResolvedDevOptions, 
       const candidate: DevFunction = {
         locator,
         // Hashed on demand: few discovered functions become targets.
-        get replayExport() { return `__replaylock_dev_${createHash("sha256").update(JSON.stringify(locator)).digest("hex").slice(0, 24)}`; },
+        get replayExport() { return `__abide_dev_${createHash("sha256").update(JSON.stringify(locator)).digest("hex").slice(0, 24)}`; },
         node, module, name, asynchronous: hasModifier(node, ts.SyntaxKind.AsyncKeyword),
         instrument: module.selected && (options.capture.mode === "automatic" || policy.capture),
         problems, effects: new Map(), calls: new Map(), trusted: new Map(), references: new Map(), callbacks: new Set(), implicitBuiltins: false,
@@ -1767,7 +1767,7 @@ function sourcePolicy(node: ts.Node): { capture: boolean; excluded: boolean; inv
   const tags = new Set<ts.JSDocTag>();
   let owner: ts.Node | undefined = node;
   while (owner && !ts.isSourceFile(owner) && !ts.isBlock(owner)) {
-    for (const tag of ts.getJSDocTags(owner)) if (tag.tagName.text === "replaylock") tags.add(tag);
+    for (const tag of ts.getJSDocTags(owner)) if (tag.tagName.text === "abide") tags.add(tag);
     if (owner !== node && ts.isFunctionLike(owner)) break;
     owner = owner.parent;
   }

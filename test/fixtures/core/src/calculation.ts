@@ -1,4 +1,4 @@
-/** @replaylock capture */
+/** @abide capture */
 export function calculate(left: number, right: number): number {
   return left + right;
 }

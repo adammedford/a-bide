@@ -1,4 +1,4 @@
-const warmup = fetch("https://replaylock.invalid/warmup");
+const warmup = fetch("https://a-bide.invalid/warmup");
 
 export function increment(value: number): number {
   return value + 1;

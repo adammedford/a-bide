@@ -1,4 +1,4 @@
-// Checks that two builds of ReplayLock analyze and transform a real project
+// Checks that two builds of A/bide analyze and transform a real project
 // identically through a sequence of edits. The new build keeps one process, as
 // a development session does, so it reuses what it can; the old build starts a
 // new process for every result. The project is edited in place and restored.
@@ -19,7 +19,7 @@ const { loadDevConfiguration } = await import(pathToFileURL(path.join(newDist, '
 const fresh = fileURLToPath(new URL('../test/helpers/dev-fresh-analysis.mjs', import.meta.url));
 const environments = ['node', 'browser'], sha256 = value => createHash('sha256').update(value).digest('hex');
 
-const originals = new Map(), added = 'app/utils/replaylock-comparison.ts';
+const originals = new Map(), added = 'app/utils/a-bide-comparison.ts';
 const text = async file => { if (!originals.has(file)) originals.set(file, await readFile(path.join(root, file), 'utf8')); return originals.get(file); };
 /** Replace text in a file's original contents, so that steps do not build on each other. */
 const edit = async (file, from, to) => {
@@ -28,7 +28,7 @@ const edit = async (file, from, to) => {
   await writeFile(path.join(root, file), original.replace(from, () => to));
 };
 const restore = async file => writeFile(path.join(root, file), await text(file));
-const page = 'app/routes/users/index.tsx', helper = 'app/utils/misc.tsx', invariant = 'node_modules/@epic-web/invariant/package.json', configuration = 'replaylock.config.mjs';
+const page = 'app/routes/users/index.tsx', helper = 'app/utils/misc.tsx', invariant = 'node_modules/@epic-web/invariant/package.json', configuration = 'a-bide.config.mjs';
 const signature = 'export function getErrorMessage(error: unknown) {';
 /** A step's name, its edit, and whether that edit changes the configuration. */
 const steps = [
@@ -37,7 +37,7 @@ const steps = [
   ['undo', () => restore(page)],
   ['change a function body', () => edit(helper, signature, `${signature}\n\tif (error === 0) return 'zero'`)],
   ['make a function unsafe', () => edit(helper, signature, `${signature}\n\tconsole.log(error)`)],
-  ['add an import of a missing file', () => edit(helper, signature, `import { compared } from './replaylock-comparison.ts'\n${signature}\n\tcompared(1)`)],
+  ['add an import of a missing file', () => edit(helper, signature, `import { compared } from './a-bide-comparison.ts'\n${signature}\n\tcompared(1)`)],
   ['add that file', () => writeFile(path.join(root, added), 'export function compared(n: number) { return n + Math.random() }\n', { flag: 'wx' })],
   ['give it an effect at load', () => writeFile(path.join(root, added), 'console.log("load")\nexport function compared(n: number) { return n }\n')],
   ['delete it', () => rm(path.join(root, added))],

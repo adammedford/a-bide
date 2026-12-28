@@ -294,8 +294,8 @@ export interface DevPersistenceOptions {
 export async function loadDevArtifactIndex(root: string): Promise<{
   accepted: Map<string, DevCase>; acceptedFiles: string[]; pending: Map<string, DevCandidate>;
 }> {
-  const pendingDirectory = path.join(root, ".replaylock/observations/pending-v2");
-  const acceptedDirectory = path.join(root, ".replaylock/cases");
+  const pendingDirectory = path.join(root, ".a-bide/observations/pending-v2");
+  const acceptedDirectory = path.join(root, ".a-bide/cases");
   const accepted = new Map<string, DevCase>();
   const acceptedFiles = await jsonFiles(acceptedDirectory);
   for (const filename of acceptedFiles) {
@@ -318,7 +318,7 @@ export async function loadDevArtifactIndex(root: string): Promise<{
 /** Observations are a drained snapshot, not incremental chunks. Accepted bytes are never written here. */
 export async function persistDevObservations(root: string, observations: readonly DevObservation[], lockfileDigest: string, profiles: Record<DevEnvironment, DevRuntimeProfile>, options: DevPersistenceOptions = {}): Promise<DevPersistenceResult> {
   if (options.observationProfiles && options.observationProfiles.length !== observations.length) fail("INVALID_CONFIGURATION");
-  const pendingDirectory = path.join(root, ".replaylock/observations/pending-v2");
+  const pendingDirectory = path.join(root, ".a-bide/observations/pending-v2");
   const result: DevPersistenceResult = { observations: observations.length, candidates: 0, duplicates: 0, blocked: 0, blocks: [] };
   const { accepted, acceptedFiles, pending } = await loadDevArtifactIndex(root);
   const useRetention = options.retention !== undefined || options.retentionState !== undefined;
@@ -398,7 +398,7 @@ export function sortDevCandidates<T extends Pick<DevCase, "caseId" | "locator" |
 
 /** Batch review never silently replaces a previously accepted oracle. */
 export async function reviewDevCandidates(root: string, decisions?: AsyncIterator<string>): Promise<number> {
-  const pendingDirectory = path.join(root, ".replaylock/observations/pending-v2");
+  const pendingDirectory = path.join(root, ".a-bide/observations/pending-v2");
   const candidates = sortDevCandidates(await Promise.all((await jsonFiles(pendingDirectory)).map(async (filename) => {
     const candidate = parseDevCandidate(await readFile(path.join(pendingDirectory, filename), "utf8"));
     if (filename !== `${candidate.caseId}.json`) fail("CASE_ID_MISMATCH");
@@ -417,7 +417,7 @@ export async function reviewDevCandidates(root: string, decisions?: AsyncIterato
   let previousGroup: string | undefined;
   try {
     for (const candidate of candidates) {
-      const casePath = path.join(root, ".replaylock/cases", `${candidate.caseId}.json`);
+      const casePath = path.join(root, ".a-bide/cases", `${candidate.caseId}.json`);
       let existing: DevCase | undefined;
       try { existing = parseDevCase(await readFile(casePath, "utf8")); }
       catch (error) { if (!(error && typeof error === "object" && "code" in error && error.code === "ENOENT")) throw error; }

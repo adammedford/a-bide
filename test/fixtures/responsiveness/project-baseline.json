@@ -115,7 +115,7 @@
                 "message": "src/main.js#main: UNKNOWN_REFERENCE"
               }
             ],
-            "sourceGraphDigest": "94f37ecd1da816aab9a2399c9ba11f81262708bfd2678ea9148b5893134cb08d"
+            "sourceGraphDigest": "8a5959d1070cba5ab59a5744d7ce6bc8cdc4eb5e78054076c04145c614abfd50"
           },
           "transform": {
             "targets": [],
@@ -223,7 +223,7 @@
                 "message": "src/main.js#main: UNKNOWN_REFERENCE"
               }
             ],
-            "sourceGraphDigest": "94f37ecd1da816aab9a2399c9ba11f81262708bfd2678ea9148b5893134cb08d",
+            "sourceGraphDigest": "8a5959d1070cba5ab59a5744d7ce6bc8cdc4eb5e78054076c04145c614abfd50",
             "code": "import {helper} from 'tiny'; export function main(n){return helper(n)+Math.random();}",
             "map": null
           },
@@ -333,7 +333,7 @@
                 "message": "src/main.js#main: UNKNOWN_REFERENCE"
               }
             ],
-            "sourceGraphDigest": "630c07c867af4521394113deed96f47b61ef18f18c8e670a17ed53f50211b6e6",
+            "sourceGraphDigest": "ea01bb2ea1678504074e48c64746c82dcd437b2ea9247f177e4af2c3eba2e8ed",
             "code": "// shifted\nimport {helper} from 'tiny'; export function main(n){return helper(n)+Math.random();}",
             "map": null
           }
@@ -445,7 +445,7 @@
                 "message": "src/main.js#main: UNKNOWN_REFERENCE"
               }
             ],
-            "sourceGraphDigest": "2ba973f96a9f5be674286f42d3e85ceb1b11546171e2149765d7785d95b318cd"
+            "sourceGraphDigest": "0360ee991c31dee4c396c2ce4d0a45e767d69f7ad327ecdf63664f5f248892fb"
           },
           "transform": {
             "targets": [],
@@ -553,7 +553,7 @@
                 "message": "src/main.js#main: UNKNOWN_REFERENCE"
               }
             ],
-            "sourceGraphDigest": "2ba973f96a9f5be674286f42d3e85ceb1b11546171e2149765d7785d95b318cd",
+            "sourceGraphDigest": "0360ee991c31dee4c396c2ce4d0a45e767d69f7ad327ecdf63664f5f248892fb",
             "code": "import {helper} from 'tiny'; export function main(n){return helper(n)+Math.random();}",
             "map": null
           },
@@ -663,7 +663,7 @@
                 "message": "src/main.js#main: UNKNOWN_REFERENCE"
               }
             ],
-            "sourceGraphDigest": "0132619b4dfd4da926bceafb91c7946f84c22fdd3f896ac43304912fa86540e3",
+            "sourceGraphDigest": "3eb9b2d1f21a594f3793f04275db61eb58ef8fc22b7bda4d535fc0d879e99027",
             "code": "// shifted\nimport {helper} from 'tiny'; export function main(n){return helper(n)+Math.random();}",
             "map": null
           }
@@ -684,11 +684,11 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "1f5fa0434ebd603605d238255305368d27d64b8bf58970162d8f4e0a7c35e1f5"
+            "sourceGraphDigest": "b4b8c67e06e07fe668d4ff0e74bab5b0164c93fe25ea54955e74de66c11d154f"
           },
           "transform": {
             "targets": [
@@ -700,12 +700,12 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "1f5fa0434ebd603605d238255305368d27d64b8bf58970162d8f4e0a7c35e1f5",
-            "code": "import { observeDevCall as __replaylock_dev_observe, withDevContext as __replaylock_dev_context, devEffect as __replaylock_dev_effect, devInvoke as __replaylock_dev_invoke } from \"replaylock/dev/runtime\";\nimport {helper} from 'tiny'; export function main(n){ return __replaylock_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"1f5fa0434ebd603605d238255305368d27d64b8bf58970162d8f4e0a7c35e1f5\",\"generation\":\"1\",\"environment\":\"node\"}, [...arguments], (__replaylock_dev_frame0) => {return  __replaylock_dev_invoke([void 0, helper], [n], (__replaylock_dev_binding0, __replaylock_dev_args1) => __replaylock_dev_context(__replaylock_dev_frame0, () => __replaylock_dev_binding0[1].apply(__replaylock_dev_binding0[0], __replaylock_dev_args1)))+ __replaylock_dev_invoke(((__replaylock_dev_receiver4) => [__replaylock_dev_receiver4, __replaylock_dev_receiver4.random])(Math), [], (__replaylock_dev_binding2, __replaylock_dev_args3) => __replaylock_dev_effect(__replaylock_dev_frame0, \"Math.random\", __replaylock_dev_args3, () => __replaylock_dev_binding2[1].apply(__replaylock_dev_binding2[0], __replaylock_dev_args3)));}, false); }",
+            "sourceGraphDigest": "b4b8c67e06e07fe668d4ff0e74bab5b0164c93fe25ea54955e74de66c11d154f",
+            "code": "import { observeDevCall as __abide_dev_observe, withDevContext as __abide_dev_context, devEffect as __abide_dev_effect, devInvoke as __abide_dev_invoke } from \"a-bide/dev/runtime\";\nimport {helper} from 'tiny'; export function main(n){ return __abide_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"b4b8c67e06e07fe668d4ff0e74bab5b0164c93fe25ea54955e74de66c11d154f\",\"generation\":\"1\",\"environment\":\"node\"}, [...arguments], (__abide_dev_frame0) => {return  __abide_dev_invoke([void 0, helper], [n], (__abide_dev_binding0, __abide_dev_args1) => __abide_dev_context(__abide_dev_frame0, () => __abide_dev_binding0[1].apply(__abide_dev_binding0[0], __abide_dev_args1)))+ __abide_dev_invoke(((__abide_dev_receiver4) => [__abide_dev_receiver4, __abide_dev_receiver4.random])(Math), [], (__abide_dev_binding2, __abide_dev_args3) => __abide_dev_effect(__abide_dev_frame0, \"Math.random\", __abide_dev_args3, () => __abide_dev_binding2[1].apply(__abide_dev_binding2[0], __abide_dev_args3)));}, false); }",
             "map": {
               "version": 3,
               "sources": [
@@ -728,12 +728,12 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "b62b6f7a21fd3cb3d314548a6471d12fc0825080bd84daae1e487eb4afe2d1cf",
-            "code": "import { observeDevCall as __replaylock_dev_observe, withDevContext as __replaylock_dev_context, devEffect as __replaylock_dev_effect, devInvoke as __replaylock_dev_invoke } from \"replaylock/dev/runtime\";\n// shifted\nimport {helper} from 'tiny'; export function main(n){ return __replaylock_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"b62b6f7a21fd3cb3d314548a6471d12fc0825080bd84daae1e487eb4afe2d1cf\",\"generation\":\"1\",\"environment\":\"node\"}, [...arguments], (__replaylock_dev_frame0) => {return  __replaylock_dev_invoke([void 0, helper], [n], (__replaylock_dev_binding0, __replaylock_dev_args1) => __replaylock_dev_context(__replaylock_dev_frame0, () => __replaylock_dev_binding0[1].apply(__replaylock_dev_binding0[0], __replaylock_dev_args1)))+ __replaylock_dev_invoke(((__replaylock_dev_receiver4) => [__replaylock_dev_receiver4, __replaylock_dev_receiver4.random])(Math), [], (__replaylock_dev_binding2, __replaylock_dev_args3) => __replaylock_dev_effect(__replaylock_dev_frame0, \"Math.random\", __replaylock_dev_args3, () => __replaylock_dev_binding2[1].apply(__replaylock_dev_binding2[0], __replaylock_dev_args3)));}, false); }",
+            "sourceGraphDigest": "85d4dfb09ee90c888a6a0b2dde8aec16bcdb2ef612351a697c38dfe350d60632",
+            "code": "import { observeDevCall as __abide_dev_observe, withDevContext as __abide_dev_context, devEffect as __abide_dev_effect, devInvoke as __abide_dev_invoke } from \"a-bide/dev/runtime\";\n// shifted\nimport {helper} from 'tiny'; export function main(n){ return __abide_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"85d4dfb09ee90c888a6a0b2dde8aec16bcdb2ef612351a697c38dfe350d60632\",\"generation\":\"1\",\"environment\":\"node\"}, [...arguments], (__abide_dev_frame0) => {return  __abide_dev_invoke([void 0, helper], [n], (__abide_dev_binding0, __abide_dev_args1) => __abide_dev_context(__abide_dev_frame0, () => __abide_dev_binding0[1].apply(__abide_dev_binding0[0], __abide_dev_args1)))+ __abide_dev_invoke(((__abide_dev_receiver4) => [__abide_dev_receiver4, __abide_dev_receiver4.random])(Math), [], (__abide_dev_binding2, __abide_dev_args3) => __abide_dev_effect(__abide_dev_frame0, \"Math.random\", __abide_dev_args3, () => __abide_dev_binding2[1].apply(__abide_dev_binding2[0], __abide_dev_args3)));}, false); }",
             "map": {
               "version": 3,
               "sources": [
@@ -758,11 +758,11 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "69fc3692a225f9ecc86dc1f59fcf3a71747449bf11ce63b0bb33d206585df8d6"
+            "sourceGraphDigest": "c2cc4238cbf6154c5db17191835eff426876c74e370ca95c25882d57cbd581ae"
           },
           "transform": {
             "targets": [
@@ -774,12 +774,12 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "69fc3692a225f9ecc86dc1f59fcf3a71747449bf11ce63b0bb33d206585df8d6",
-            "code": "import { observeDevCall as __replaylock_dev_observe, withDevContext as __replaylock_dev_context, devEffect as __replaylock_dev_effect, devInvoke as __replaylock_dev_invoke } from \"replaylock/dev/runtime\";\nimport {helper} from 'tiny'; export function main(n){ return __replaylock_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"69fc3692a225f9ecc86dc1f59fcf3a71747449bf11ce63b0bb33d206585df8d6\",\"generation\":\"1\",\"environment\":\"browser\"}, [...arguments], (__replaylock_dev_frame0) => {return  __replaylock_dev_invoke([void 0, helper], [n], (__replaylock_dev_binding0, __replaylock_dev_args1) => __replaylock_dev_context(__replaylock_dev_frame0, () => __replaylock_dev_binding0[1].apply(__replaylock_dev_binding0[0], __replaylock_dev_args1)))+ __replaylock_dev_invoke(((__replaylock_dev_receiver4) => [__replaylock_dev_receiver4, __replaylock_dev_receiver4.random])(Math), [], (__replaylock_dev_binding2, __replaylock_dev_args3) => __replaylock_dev_effect(__replaylock_dev_frame0, \"Math.random\", __replaylock_dev_args3, () => __replaylock_dev_binding2[1].apply(__replaylock_dev_binding2[0], __replaylock_dev_args3)));}, false); }",
+            "sourceGraphDigest": "c2cc4238cbf6154c5db17191835eff426876c74e370ca95c25882d57cbd581ae",
+            "code": "import { observeDevCall as __abide_dev_observe, withDevContext as __abide_dev_context, devEffect as __abide_dev_effect, devInvoke as __abide_dev_invoke } from \"a-bide/dev/runtime\";\nimport {helper} from 'tiny'; export function main(n){ return __abide_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"c2cc4238cbf6154c5db17191835eff426876c74e370ca95c25882d57cbd581ae\",\"generation\":\"1\",\"environment\":\"browser\"}, [...arguments], (__abide_dev_frame0) => {return  __abide_dev_invoke([void 0, helper], [n], (__abide_dev_binding0, __abide_dev_args1) => __abide_dev_context(__abide_dev_frame0, () => __abide_dev_binding0[1].apply(__abide_dev_binding0[0], __abide_dev_args1)))+ __abide_dev_invoke(((__abide_dev_receiver4) => [__abide_dev_receiver4, __abide_dev_receiver4.random])(Math), [], (__abide_dev_binding2, __abide_dev_args3) => __abide_dev_effect(__abide_dev_frame0, \"Math.random\", __abide_dev_args3, () => __abide_dev_binding2[1].apply(__abide_dev_binding2[0], __abide_dev_args3)));}, false); }",
             "map": {
               "version": 3,
               "sources": [
@@ -802,12 +802,12 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "0064313e00432e9f550ef19c09579bc5c988b84016102c6bc641afb5939558fa",
-            "code": "import { observeDevCall as __replaylock_dev_observe, withDevContext as __replaylock_dev_context, devEffect as __replaylock_dev_effect, devInvoke as __replaylock_dev_invoke } from \"replaylock/dev/runtime\";\n// shifted\nimport {helper} from 'tiny'; export function main(n){ return __replaylock_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"0064313e00432e9f550ef19c09579bc5c988b84016102c6bc641afb5939558fa\",\"generation\":\"1\",\"environment\":\"browser\"}, [...arguments], (__replaylock_dev_frame0) => {return  __replaylock_dev_invoke([void 0, helper], [n], (__replaylock_dev_binding0, __replaylock_dev_args1) => __replaylock_dev_context(__replaylock_dev_frame0, () => __replaylock_dev_binding0[1].apply(__replaylock_dev_binding0[0], __replaylock_dev_args1)))+ __replaylock_dev_invoke(((__replaylock_dev_receiver4) => [__replaylock_dev_receiver4, __replaylock_dev_receiver4.random])(Math), [], (__replaylock_dev_binding2, __replaylock_dev_args3) => __replaylock_dev_effect(__replaylock_dev_frame0, \"Math.random\", __replaylock_dev_args3, () => __replaylock_dev_binding2[1].apply(__replaylock_dev_binding2[0], __replaylock_dev_args3)));}, false); }",
+            "sourceGraphDigest": "74ce5db6428b010b8361fcf60f07192cbfbdfb5611e587e197c7ebf5d0108c01",
+            "code": "import { observeDevCall as __abide_dev_observe, withDevContext as __abide_dev_context, devEffect as __abide_dev_effect, devInvoke as __abide_dev_invoke } from \"a-bide/dev/runtime\";\n// shifted\nimport {helper} from 'tiny'; export function main(n){ return __abide_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"74ce5db6428b010b8361fcf60f07192cbfbdfb5611e587e197c7ebf5d0108c01\",\"generation\":\"1\",\"environment\":\"browser\"}, [...arguments], (__abide_dev_frame0) => {return  __abide_dev_invoke([void 0, helper], [n], (__abide_dev_binding0, __abide_dev_args1) => __abide_dev_context(__abide_dev_frame0, () => __abide_dev_binding0[1].apply(__abide_dev_binding0[0], __abide_dev_args1)))+ __abide_dev_invoke(((__abide_dev_receiver4) => [__abide_dev_receiver4, __abide_dev_receiver4.random])(Math), [], (__abide_dev_binding2, __abide_dev_args3) => __abide_dev_effect(__abide_dev_frame0, \"Math.random\", __abide_dev_args3, () => __abide_dev_binding2[1].apply(__abide_dev_binding2[0], __abide_dev_args3)));}, false); }",
             "map": {
               "version": 3,
               "sources": [
@@ -837,11 +837,11 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "a8aaf9d0fcb67499710b9c2d0ccc7850da66d7d42c5bd96c377f370ad0654544"
+            "sourceGraphDigest": "a79d2a85c7db20e18e7044d42dff262731d81e592c9cfb84d0bb3ded1076667f"
           },
           "transform": {
             "targets": [
@@ -853,12 +853,12 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "a8aaf9d0fcb67499710b9c2d0ccc7850da66d7d42c5bd96c377f370ad0654544",
-            "code": "import { observeDevCall as __replaylock_dev_observe, withDevContext as __replaylock_dev_context, devEffect as __replaylock_dev_effect, devInvoke as __replaylock_dev_invoke } from \"replaylock/dev/runtime\";\nimport {helper} from 'tiny'; export function main(n){ return __replaylock_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"a8aaf9d0fcb67499710b9c2d0ccc7850da66d7d42c5bd96c377f370ad0654544\",\"generation\":\"1\",\"environment\":\"node\"}, [...arguments], (__replaylock_dev_frame0) => {return  __replaylock_dev_invoke([void 0, helper], [n], (__replaylock_dev_binding0, __replaylock_dev_args1) => __replaylock_dev_context(__replaylock_dev_frame0, () => __replaylock_dev_binding0[1].apply(__replaylock_dev_binding0[0], __replaylock_dev_args1)))+ __replaylock_dev_invoke(((__replaylock_dev_receiver4) => [__replaylock_dev_receiver4, __replaylock_dev_receiver4.random])(Math), [], (__replaylock_dev_binding2, __replaylock_dev_args3) => __replaylock_dev_effect(__replaylock_dev_frame0, \"Math.random\", __replaylock_dev_args3, () => __replaylock_dev_binding2[1].apply(__replaylock_dev_binding2[0], __replaylock_dev_args3)));}, false); }",
+            "sourceGraphDigest": "a79d2a85c7db20e18e7044d42dff262731d81e592c9cfb84d0bb3ded1076667f",
+            "code": "import { observeDevCall as __abide_dev_observe, withDevContext as __abide_dev_context, devEffect as __abide_dev_effect, devInvoke as __abide_dev_invoke } from \"a-bide/dev/runtime\";\nimport {helper} from 'tiny'; export function main(n){ return __abide_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"a79d2a85c7db20e18e7044d42dff262731d81e592c9cfb84d0bb3ded1076667f\",\"generation\":\"1\",\"environment\":\"node\"}, [...arguments], (__abide_dev_frame0) => {return  __abide_dev_invoke([void 0, helper], [n], (__abide_dev_binding0, __abide_dev_args1) => __abide_dev_context(__abide_dev_frame0, () => __abide_dev_binding0[1].apply(__abide_dev_binding0[0], __abide_dev_args1)))+ __abide_dev_invoke(((__abide_dev_receiver4) => [__abide_dev_receiver4, __abide_dev_receiver4.random])(Math), [], (__abide_dev_binding2, __abide_dev_args3) => __abide_dev_effect(__abide_dev_frame0, \"Math.random\", __abide_dev_args3, () => __abide_dev_binding2[1].apply(__abide_dev_binding2[0], __abide_dev_args3)));}, false); }",
             "map": {
               "version": 3,
               "sources": [
@@ -881,12 +881,12 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "8044f4c79ab5101a962e859fb8ed07b234e11a7ae6a691989477dbb5e5d58ae1",
-            "code": "import { observeDevCall as __replaylock_dev_observe, withDevContext as __replaylock_dev_context, devEffect as __replaylock_dev_effect, devInvoke as __replaylock_dev_invoke } from \"replaylock/dev/runtime\";\n// shifted\nimport {helper} from 'tiny'; export function main(n){ return __replaylock_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"8044f4c79ab5101a962e859fb8ed07b234e11a7ae6a691989477dbb5e5d58ae1\",\"generation\":\"1\",\"environment\":\"node\"}, [...arguments], (__replaylock_dev_frame0) => {return  __replaylock_dev_invoke([void 0, helper], [n], (__replaylock_dev_binding0, __replaylock_dev_args1) => __replaylock_dev_context(__replaylock_dev_frame0, () => __replaylock_dev_binding0[1].apply(__replaylock_dev_binding0[0], __replaylock_dev_args1)))+ __replaylock_dev_invoke(((__replaylock_dev_receiver4) => [__replaylock_dev_receiver4, __replaylock_dev_receiver4.random])(Math), [], (__replaylock_dev_binding2, __replaylock_dev_args3) => __replaylock_dev_effect(__replaylock_dev_frame0, \"Math.random\", __replaylock_dev_args3, () => __replaylock_dev_binding2[1].apply(__replaylock_dev_binding2[0], __replaylock_dev_args3)));}, false); }",
+            "sourceGraphDigest": "286275c2ce7a33aba396047940e7a4e3e7c7d8b18727e967f6b6b18e032902c5",
+            "code": "import { observeDevCall as __abide_dev_observe, withDevContext as __abide_dev_context, devEffect as __abide_dev_effect, devInvoke as __abide_dev_invoke } from \"a-bide/dev/runtime\";\n// shifted\nimport {helper} from 'tiny'; export function main(n){ return __abide_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"286275c2ce7a33aba396047940e7a4e3e7c7d8b18727e967f6b6b18e032902c5\",\"generation\":\"1\",\"environment\":\"node\"}, [...arguments], (__abide_dev_frame0) => {return  __abide_dev_invoke([void 0, helper], [n], (__abide_dev_binding0, __abide_dev_args1) => __abide_dev_context(__abide_dev_frame0, () => __abide_dev_binding0[1].apply(__abide_dev_binding0[0], __abide_dev_args1)))+ __abide_dev_invoke(((__abide_dev_receiver4) => [__abide_dev_receiver4, __abide_dev_receiver4.random])(Math), [], (__abide_dev_binding2, __abide_dev_args3) => __abide_dev_effect(__abide_dev_frame0, \"Math.random\", __abide_dev_args3, () => __abide_dev_binding2[1].apply(__abide_dev_binding2[0], __abide_dev_args3)));}, false); }",
             "map": {
               "version": 3,
               "sources": [
@@ -911,11 +911,11 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "03ddd5a1bf9ddd49988758aa99696015f13263b0bb790c3ba6e8514caf40cb7e"
+            "sourceGraphDigest": "3cb6a0c8d94fb9c3f83288468521dc122efcb123a39ef4698980c338998c89cf"
           },
           "transform": {
             "targets": [
@@ -927,12 +927,12 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "03ddd5a1bf9ddd49988758aa99696015f13263b0bb790c3ba6e8514caf40cb7e",
-            "code": "import { observeDevCall as __replaylock_dev_observe, withDevContext as __replaylock_dev_context, devEffect as __replaylock_dev_effect, devInvoke as __replaylock_dev_invoke } from \"replaylock/dev/runtime\";\nimport {helper} from 'tiny'; export function main(n){ return __replaylock_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"03ddd5a1bf9ddd49988758aa99696015f13263b0bb790c3ba6e8514caf40cb7e\",\"generation\":\"1\",\"environment\":\"browser\"}, [...arguments], (__replaylock_dev_frame0) => {return  __replaylock_dev_invoke([void 0, helper], [n], (__replaylock_dev_binding0, __replaylock_dev_args1) => __replaylock_dev_context(__replaylock_dev_frame0, () => __replaylock_dev_binding0[1].apply(__replaylock_dev_binding0[0], __replaylock_dev_args1)))+ __replaylock_dev_invoke(((__replaylock_dev_receiver4) => [__replaylock_dev_receiver4, __replaylock_dev_receiver4.random])(Math), [], (__replaylock_dev_binding2, __replaylock_dev_args3) => __replaylock_dev_effect(__replaylock_dev_frame0, \"Math.random\", __replaylock_dev_args3, () => __replaylock_dev_binding2[1].apply(__replaylock_dev_binding2[0], __replaylock_dev_args3)));}, false); }",
+            "sourceGraphDigest": "3cb6a0c8d94fb9c3f83288468521dc122efcb123a39ef4698980c338998c89cf",
+            "code": "import { observeDevCall as __abide_dev_observe, withDevContext as __abide_dev_context, devEffect as __abide_dev_effect, devInvoke as __abide_dev_invoke } from \"a-bide/dev/runtime\";\nimport {helper} from 'tiny'; export function main(n){ return __abide_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"3cb6a0c8d94fb9c3f83288468521dc122efcb123a39ef4698980c338998c89cf\",\"generation\":\"1\",\"environment\":\"browser\"}, [...arguments], (__abide_dev_frame0) => {return  __abide_dev_invoke([void 0, helper], [n], (__abide_dev_binding0, __abide_dev_args1) => __abide_dev_context(__abide_dev_frame0, () => __abide_dev_binding0[1].apply(__abide_dev_binding0[0], __abide_dev_args1)))+ __abide_dev_invoke(((__abide_dev_receiver4) => [__abide_dev_receiver4, __abide_dev_receiver4.random])(Math), [], (__abide_dev_binding2, __abide_dev_args3) => __abide_dev_effect(__abide_dev_frame0, \"Math.random\", __abide_dev_args3, () => __abide_dev_binding2[1].apply(__abide_dev_binding2[0], __abide_dev_args3)));}, false); }",
             "map": {
               "version": 3,
               "sources": [
@@ -955,12 +955,12 @@
                     "main"
                   ]
                 },
-                "replayExport": "__replaylock_dev_abb7d6c34ba63476432dc22e"
+                "replayExport": "__abide_dev_abb7d6c34ba63476432dc22e"
               }
             ],
             "diagnostics": [],
-            "sourceGraphDigest": "efe96818008312f0c7124457436d3e258c66a8c4112f7c35ab3d68d1a72a3605",
-            "code": "import { observeDevCall as __replaylock_dev_observe, withDevContext as __replaylock_dev_context, devEffect as __replaylock_dev_effect, devInvoke as __replaylock_dev_invoke } from \"replaylock/dev/runtime\";\n// shifted\nimport {helper} from 'tiny'; export function main(n){ return __replaylock_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"efe96818008312f0c7124457436d3e258c66a8c4112f7c35ab3d68d1a72a3605\",\"generation\":\"1\",\"environment\":\"browser\"}, [...arguments], (__replaylock_dev_frame0) => {return  __replaylock_dev_invoke([void 0, helper], [n], (__replaylock_dev_binding0, __replaylock_dev_args1) => __replaylock_dev_context(__replaylock_dev_frame0, () => __replaylock_dev_binding0[1].apply(__replaylock_dev_binding0[0], __replaylock_dev_args1)))+ __replaylock_dev_invoke(((__replaylock_dev_receiver4) => [__replaylock_dev_receiver4, __replaylock_dev_receiver4.random])(Math), [], (__replaylock_dev_binding2, __replaylock_dev_args3) => __replaylock_dev_effect(__replaylock_dev_frame0, \"Math.random\", __replaylock_dev_args3, () => __replaylock_dev_binding2[1].apply(__replaylock_dev_binding2[0], __replaylock_dev_args3)));}, false); }",
+            "sourceGraphDigest": "37923c69164063f726f6ec8a82c2cc92eafdc70b55d439c8112da00a1772c8c6",
+            "code": "import { observeDevCall as __abide_dev_observe, withDevContext as __abide_dev_context, devEffect as __abide_dev_effect, devInvoke as __abide_dev_invoke } from \"a-bide/dev/runtime\";\n// shifted\nimport {helper} from 'tiny'; export function main(n){ return __abide_dev_observe({\"locator\":{\"module\":\"src/main.js\",\"kind\":\"export\",\"namePath\":[\"main\"]},\"sourceGraphDigest\":\"37923c69164063f726f6ec8a82c2cc92eafdc70b55d439c8112da00a1772c8c6\",\"generation\":\"1\",\"environment\":\"browser\"}, [...arguments], (__abide_dev_frame0) => {return  __abide_dev_invoke([void 0, helper], [n], (__abide_dev_binding0, __abide_dev_args1) => __abide_dev_context(__abide_dev_frame0, () => __abide_dev_binding0[1].apply(__abide_dev_binding0[0], __abide_dev_args1)))+ __abide_dev_invoke(((__abide_dev_receiver4) => [__abide_dev_receiver4, __abide_dev_receiver4.random])(Math), [], (__abide_dev_binding2, __abide_dev_args3) => __abide_dev_effect(__abide_dev_frame0, \"Math.random\", __abide_dev_args3, () => __abide_dev_binding2[1].apply(__abide_dev_binding2[0], __abide_dev_args3)));}, false); }",
             "map": {
               "version": 3,
               "sources": [

@@ -2,12 +2,14 @@
 node_modules/
 dist/
 *.tsbuildinfo
-.replaylock/observations/
-.replaylock/verify/
-.replaylock/validate/
-.replaylock/catalog/
-.replaylock/dev/
-.replaylock/conformance-failures/
+.a-bide/observations/
+.a-bide/verify/
+.a-bide/validate/
+.a-bide/catalog/
+.a-bide/dev/
+.a-bide/conformance-failures/
+# Recordings made before the rename from ReplayLock
+.replaylock/
 .unlazy/
 .unlazy-hook-state.json
 /GATES.md

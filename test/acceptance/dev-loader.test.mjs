@@ -328,7 +328,7 @@ async function two(x) { const a = await db.native(x); const b = await db.native(
 export async function target(x) { return await Promise.all([one(x), two(x)]); }`;
     const { observation, blocks } = await record(root, source, [first === 'now' ? 1 : 2]);
     assert.equal(blocks, '[]');
-    await rm(path.join(root, '.replaylock'), { recursive: true, force: true });
+    await rm(path.join(root, '.a-bide'), { recursive: true, force: true });
     await saved(root, observation);
     await verify(root, source, 0);
   }

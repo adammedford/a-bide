@@ -75,7 +75,7 @@ const headerEntries = (globalThis as { Headers?: typeof Headers }).Headers?.prot
 const NativeRequest = (globalThis as { Request?: typeof Request }).Request;
 const requestGetters = { url: NativeRequest && Object.getOwnPropertyDescriptor(NativeRequest.prototype, "url")?.get, method: NativeRequest && Object.getOwnPropertyDescriptor(NativeRequest.prototype, "method")?.get };
 /** Marks a replayed Request, whose other members are replaced by guards. */
-const replayedRequest = Symbol.for("replaylock.dev.request");
+const replayedRequest = Symbol.for("a-bide.dev.request");
 const RESPONSE_BODY_MS = 250, RESPONSE_BODY_CHUNKS = 4;
 const nullBodyStatuses = new Set([101, 204, 205, 304]);
 type DevResponse = Extract<DevValue, { kind: "response" }>;
@@ -273,7 +273,7 @@ export function validateDevAdapters(adapters: readonly DevAdapter[]): readonly D
 function validateAdapters(adapters: readonly DevAdapter[]): readonly DevAdapter[] {
   const ids = new Set<string>();
   const prototypes = new Set<object>();
-  // Configuration registries are often frozen by the public defineReplayLock helper.
+  // Configuration registries are often frozen by the public defineAbide helper.
   // Their mutability is not part of the captured value model.
   for (const candidate of dense(adapters, "readonly")) {
     if (!candidate || typeof candidate !== "object") fail("VALUE_ADAPTER_DEFINITION_INVALID");

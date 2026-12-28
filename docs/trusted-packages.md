@@ -1,16 +1,16 @@
 # Trusted Packages
 
-Any import specifier that isn't a relative path (`lodash`, `date-fns`, `@scope/pkg`) contributes unknown `PACKAGE_CALL` evidence by default. ReplayLock's static analysis never inspects package internals, and it ships no built-in opinion about which npm packages are pure — every trust decision is an explicit, reviewable, per-project opt-in.
+Any import specifier that isn't a relative path (`lodash`, `date-fns`, `@scope/pkg`) contributes unknown `PACKAGE_CALL` evidence by default. A/bide's static analysis never inspects package internals, and it ships no built-in opinion about which npm packages are pure — every trust decision is an explicit, reviewable, per-project opt-in.
 
-A trusted-package catalog lets a project vouch for one specific export of one specific package, bound to a semver range checked against the version actually installed in the project's lockfile. A catalogued call contributes visible `TRUSTED_PACKAGE_CALL` evidence instead of unknown evidence, so the calling callable can reach a `likely-safe` verdict without an `@replaylock assume-pure` override.
+A trusted-package catalog lets a project vouch for one specific export of one specific package, bound to a semver range checked against the version actually installed in the project's lockfile. A catalogued call contributes visible `TRUSTED_PACKAGE_CALL` evidence instead of unknown evidence, so the calling callable can reach a `likely-safe` verdict without an `@abide assume-pure` override.
 
 ## Declare a catalog entry
 
 ```ts
-// replaylock.config.ts
-import { defineReplayLock } from "replaylock";
+// a-bide.config.ts
+import { defineAbide } from "a-bide";
 
-export default defineReplayLock({
+export default defineAbide({
   trustedPackages: [
     {
       package: "lodash",
@@ -50,4 +50,4 @@ Installed-version lookup is implemented for four lockfiles:
 
 `verify` re-runs call-graph analysis fresh per case, exactly as it does today, and threads the *current* catalog and the *current* installed version into that same analysis. A version bump that moves the installed package outside a declared range, or removal of the catalog entry itself, reverts the call to unknown evidence and fails verification closed with a message explaining that the trusted-package entry no longer matches — never a silent pass.
 
-`TRUSTED_PACKAGE_CALL` is its own known-safe evidence category. It is never treated as evidence that an `@replaylock assume-pure` assertion can refute or must discharge, and declaring a catalog does not change how the assumption mechanism itself fingerprints or ages.
+`TRUSTED_PACKAGE_CALL` is its own known-safe evidence category. It is never treated as evidence that an `@abide assume-pure` assertion can refute or must discharge, and declaring a catalog does not change how the assumption mechanism itself fingerprints or ages.

@@ -1,6 +1,6 @@
-# ReplayLock
+# A/bide
 
-ReplayLock records what real application functions do during development and replays accepted recordings to detect changed behavior.
+A/bide records what real application functions do during development and replays accepted recordings to detect changed behavior.
 
 ## Language
 

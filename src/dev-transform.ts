@@ -81,7 +81,7 @@ function transformProject(project: DevProject, options: DevTransformOptions): De
   // even from a module that has no targets.
   const externals = options.replay && options.options.effects.external?.length ? externalImports(module?.sourceFile ?? ts.createSourceFile(file, options.code, ts.ScriptTarget.Latest, true, typescriptScriptKind(file)), (specifier) => project.externals(file, specifier)) : [];
   if (!externals.length && (!module || targets.length === 0)) return { ...analysis, code: options.code, map: null };
-  let prefix = "__replaylock_dev";
+  let prefix = "__abide_dev";
   while (options.code.includes(prefix)) prefix += "_";
   const observe = `${prefix}_observe`, context = `${prefix}_context`, effect = `${prefix}_effect`, invoke = `${prefix}_invoke`, stub = `${prefix}_stub`, trusted = `${prefix}_trusted`, hold = `${prefix}_held`, release = `${prefix}_release`, namespace = `${prefix}_namespace`;
   const byNode = new Map(targets.map((candidate) => [candidate.node, candidate]));
@@ -197,7 +197,7 @@ function transformProject(project: DevProject, options: DevTransformOptions): De
     ...(targets.some((candidate) => candidate.trusted.size) ? [`devTrusted as ${trusted}`] : []),
     ...(externals.length ? [`devExternalStub as ${stub}`, `devExternalNamespace as ${namespace}`] : []),
   ];
-  const importText = `import { ${helpers.join(", ")} } from ${JSON.stringify(options.runtimeImport ?? "replaylock/dev/runtime")};\n`;
+  const importText = `import { ${helpers.join(", ")} } from ${JSON.stringify(options.runtimeImport ?? "a-bide/dev/runtime")};\n`;
   // Preserve an executable script's shebang.
   if (options.code.startsWith("#!")) edits.appendLeft(options.code.indexOf("\n") + 1, importText);
   else edits.prepend(importText);

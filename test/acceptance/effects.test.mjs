@@ -126,11 +126,11 @@ test("runtime observations cannot upgrade or relabel the static verdict", () => 
     result.verdict = "likely-safe";
   }, TypeError);
 
-  globalThis.__replaylockRuntimeObservation = { repeatedOutputsMatched: true };
+  globalThis.__abideRuntimeObservation = { repeatedOutputsMatched: true };
   try {
     assert.deepEqual(analyze(source), result);
   } finally {
-    delete globalThis.__replaylockRuntimeObservation;
+    delete globalThis.__abideRuntimeObservation;
   }
   console.log("static verdict separation verified");
 });

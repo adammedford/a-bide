@@ -41,10 +41,10 @@ async function probeRecord(request){
   let transcript='',ended=false,exited=false,status;child.stdout.on('data',d=>transcript+=d);child.stderr.on('data',d=>transcript+=d);child.on('exit',()=>{exited=true;});child.on('close',code=>{ended=true;status=code;});child.on('error',error=>{ended=true;exited=true;transcript+=error.code;});
   let browser,activeLaunch;
   const result={workflows:[],observations:null,candidates:null,session:null};
-  const command=async(manifest,operation)=>{const response=await fetch(`${manifest.url}__replaylock/${operation}`,{method:'POST',headers:{'Content-Type':'application/json','X-ReplayLock-Token':manifest.token},body:'{}'});const value=await response.json();if(!response.ok)throw Error(value.code);return value;};
+  const command=async(manifest,operation)=>{const response=await fetch(`${manifest.url}__abide/${operation}`,{method:'POST',headers:{'Content-Type':'application/json','X-Abide-Token':manifest.token},body:'{}'});const value=await response.json();if(!response.ok)throw Error(value.code);return value;};
   try{
     let manifest;const deadline=Date.now()+40000;
-    while(!manifest&&!ended&&Date.now()<deadline){try{for(const name of await readdir(path.join(root,'.replaylock/dev'))){const value=JSON.parse(await readFile(path.join(root,'.replaylock/dev',name),'utf8'));if(value.launch&&Number.isSafeInteger(value.pid)&&value.pid>0&&transcript.includes(`ReplayLock attached to ${value.url}`)){try{process.kill(value.pid,0);manifest=value;activeLaunch=value.launch;}catch{}}}}catch{}if(!manifest)await pause(100);}
+    while(!manifest&&!ended&&Date.now()<deadline){try{for(const name of await readdir(path.join(root,'.a-bide/dev'))){const value=JSON.parse(await readFile(path.join(root,'.a-bide/dev',name),'utf8'));if(value.launch&&Number.isSafeInteger(value.pid)&&value.pid>0&&transcript.includes(`A/bide attached to ${value.url}`)){try{process.kill(value.pid,0);manifest=value;activeLaunch=value.launch;}catch{}}}}catch{}if(!manifest)await pause(100);}
     if(!manifest)throw Error(/NO_ELIGIBLE_TARGET/.test(transcript)?'NO_ELIGIBLE_TARGET':'PLUGIN_NOT_ACTIVE');
     const {chromium}=await import('playwright');browser=await chromium.launch({headless:true});const page=await browser.newPage();page.setDefaultNavigationTimeout(120000);
     // Workloads use only the application's bundled configuration / seeded data.
@@ -52,7 +52,7 @@ async function probeRecord(request){
     await page.goto(manifest.url);await page.waitForLoadState('networkidle');
     if(id==='homer'){
       await page.locator('.service').first().waitFor();result.workflows.push({id:'bundled-dashboard',status:'passed',assertion:'Bundled dashboard renders service cards.'});
-      const search=page.locator('input[type="search"],input[placeholder*="Search"]').first();await search.fill('replaylock-no-service');await page.waitForTimeout(250);assert.equal(await page.locator('.service:visible').count(),0);await search.fill('');result.workflows.push({id:'service-filter',status:'passed',assertion:'Existing search filters all nonmatching services and resets.'});
+      const search=page.locator('input[type="search"],input[placeholder*="Search"]').first();await search.fill('a-bide-no-service');await page.waitForTimeout(250);assert.equal(await page.locator('.service:visible').count(),0);await search.fill('');result.workflows.push({id:'service-filter',status:'passed',assertion:'Existing search filters all nonmatching services and resets.'});
       const response=await page.request.get(`${manifest.url}dummy-data/pihole.json`);assert.equal(response.status(),200);JSON.parse(await response.text());result.workflows.push({id:'local-dummy-service',status:'passed',assertion:'Existing dummy service endpoint returns local JSON.'});
     }else{
       // First, while the group of useIsPending() calls with these arguments is
@@ -98,7 +98,7 @@ async function probeRecord(request){
     if(!exited){signaledByProbe=true;try{process.platform==='win32'?child.kill('SIGTERM'):process.kill(-child.pid,'SIGTERM');}catch{}}
     for(let n=0;n<50&&!ended;n++)await pause(100);
     let discoveryRemoved=false;
-    try{const directory=path.join(root,'.replaylock/dev');const entries=await readdir(directory);discoveryRemoved=!(await Promise.all(entries.filter(name=>name.endsWith('.json')).map(async name=>{try{return JSON.parse(await readFile(path.join(directory,name),'utf8')).launch===activeLaunch;}catch{return false;}}))).some(Boolean);}catch(error){discoveryRemoved=error.code==='ENOENT';}
+    try{const directory=path.join(root,'.a-bide/dev');const entries=await readdir(directory);discoveryRemoved=!(await Promise.all(entries.filter(name=>name.endsWith('.json')).map(async name=>{try{return JSON.parse(await readFile(path.join(directory,name),'utf8')).launch===activeLaunch;}catch{return false;}}))).some(Boolean);}catch(error){discoveryRemoved=error.code==='ENOENT';}
     result.cleanup={controllerExited:exited,outputPipesClosed:ended,discoveryRemoved,signaledByProbe};
     if(!exited||!ended||!discoveryRemoved){
       // The first failure is the cause; a workload that stopped early also skips the controller's own stop.
@@ -109,7 +109,7 @@ async function probeRecord(request){
   }
 }
 async function runPilot(pin,settings){
-  const startedAt=new Date().toISOString(),start=performance.now(),temporary=await realpath(await mkdtemp(path.join(tmpdir(),`replaylock-${pin.id}-`))),root=path.join(temporary,'app'),consumer=path.join(temporary,'consumer');
+  const startedAt=new Date().toISOString(),start=performance.now(),temporary=await realpath(await mkdtemp(path.join(tmpdir(),`a-bide-${pin.id}-`))),root=path.join(temporary,'app'),consumer=path.join(temporary,'consumer');
   const result={id:pin.id,repository:pin.repository,revision:pin.revision,realm:pin.realm,status:'blocked',startedAt,finishedAt:startedAt,durationMs:0,data:'synthetic-local',humanReviewMs:null,reviewMode:'scripted-synthetic-only',packageManager:{name:pin.manager,version:pin.managerVersion},source:{},stages:Object.fromEntries(stagesFor(PILOT_SCHEMA_VERSION,pin).map(s=>[s,{status:'not-run',commandId:null}])),counts:Object.fromEntries(RUN_COUNT_KEYS.map(k=>[k,null])),commands:[],workflows:[],blocker:null,offline:false,regressionCodes:[],mutation:null,externals:null,loader:null,auth:null};
   const declared=externalsFor(pin,PILOT_SCHEMA_VERSION);
   let stage='checkout';
@@ -137,13 +137,13 @@ async function runPilot(pin,settings){
       await writeFile(hostFile,after);
       result.hostIntegration={kind:'vite-middleware-parent-server',path:'server/index.ts',beforeSha256:sha256(before),afterSha256:sha256(after)};
     }
-    await mkdir(consumer);await writeFile(path.join(consumer,'package.json'),'{"name":"replaylock-pilot-consumer","private":true}');
+    await mkdir(consumer);await writeFile(path.join(consumer,'package.json'),'{"name":"a-bide-pilot-consumer","private":true}');
     await run(['npm','install','--legacy-peer-deps','--no-audit','--no-fund','--ignore-scripts',settings.tarball],consumer,300000,'',environment);
-    const installed=path.join(consumer,'node_modules/replaylock');await symlink(installed,path.join(root,'node_modules/replaylock'),process.platform==='win32'?'junction':'dir');result.installedReplaylockSha256=settings.tarballSha256;
+    const installed=path.join(consumer,'node_modules/a-bide');await symlink(installed,path.join(root,'node_modules/a-bide'),process.platform==='win32'?'junction':'dir');result.installedReplaylockSha256=settings.tarballSha256;
     // Preserve config-relative paths and all application dependency declarations.
     const original=pin.config.replace('.config.','.pilot-original.config.');await writeFile(path.join(root,original),await readFile(path.join(root,pin.config)));
-    await writeFile(path.join(root,pin.config),`import base from './${original}';import {replaylock} from 'replaylock/vite';export default async env=>{const config=typeof base==='function'?await base(env):await base;return {...config,plugins:[...(config.plugins??[]),replaylock({dev:true})],server:{...config.server,host:'127.0.0.1',fs:{allow:[${JSON.stringify(root)},${JSON.stringify(consumer)}]}}};};`);
-    if(declared.length)await writeFile(path.join(root,'replaylock.config.mjs'),`export default ${JSON.stringify({effects:{external:declared},...(pin.trusted?{trustedPackages:pin.trusted}:{})})};\n`,{flag:'wx'});
+    await writeFile(path.join(root,pin.config),`import base from './${original}';import {abide} from 'a-bide/vite';export default async env=>{const config=typeof base==='function'?await base(env):await base;return {...config,plugins:[...(config.plugins??[]),abide({dev:true})],server:{...config.server,host:'127.0.0.1',fs:{allow:[${JSON.stringify(root)},${JSON.stringify(consumer)}]}}};};`);
+    if(declared.length)await writeFile(path.join(root,'a-bide.config.mjs'),`export default ${JSON.stringify({effects:{external:declared},...(pin.trusted?{trustedPackages:pin.trusted}:{})})};\n`,{flag:'wx'});
     const cli=path.join(installed,'dist/cli.js');stage='scan';const scan=await run([process.execPath,cli,'scan','--dev'],root,120000);result.scanOutput=scan.output;const counts=parseScan(scan.output);
     for(const [realm,suffix]of [['node','Node'],['browser','Browser']]){result.counts[`eligible${suffix}`]=counts[realm].eligible;result.counts[`excluded${suffix}`]=counts[realm].excluded;}
     stage='record';const captureOutput=path.join(temporary,'capture.json');const request=path.join(temporary,'capture-request.json'),cookieFile=path.join(temporary,'cookies.json');await writeFile(request,JSON.stringify({root,cli,id:pin.id,output:captureOutput,cookies:cookieFile}));
@@ -155,7 +155,7 @@ async function runPilot(pin,settings){
     // Every case is replayed in its own process, once per mutant. The scripted
     // reviewer therefore accepts two cases per callable and realm and skips the
     // rest, in the order review presents them.
-    const pendingDirectory=path.join(root,'.replaylock/observations/pending-v2'),accepting=new Map();
+    const pendingDirectory=path.join(root,'.a-bide/observations/pending-v2'),accepting=new Map();
     const presented=sortDevCandidates(await Promise.all((await readdir(pendingDirectory)).filter(name=>name.endsWith('.json')).map(async name=>JSON.parse(await readFile(path.join(pendingDirectory,name),'utf8')))));
     const decisions=presented.map(candidate=>{const owner=`${candidate.environment} ${callableOf(candidate)}`;const count=(accepting.get(owner)??0)+1;accepting.set(owner,count);return count<=(AUTH_EDITS.some(edit=>edit.callable===callableOf(candidate))?AUTH_REVIEW_LIMIT:REVIEW_LIMIT)?'a':'s';});
     result.reviewLimit=REVIEW_LIMIT;
@@ -163,12 +163,12 @@ async function runPilot(pin,settings){
     if(pin.authExternal){
       // Before review, while every candidate is still on disk; review only moves them.
       const values=JSON.parse(await readFile(cookieFile,'utf8'));await rm(cookieFile);
-      const texts=await Promise.all((await filesUnder(path.join(root,'.replaylock'))).map(file=>readFile(file,'utf8')));
+      const texts=await Promise.all((await filesUnder(path.join(root,'.a-bide'))).map(file=>readFile(file,'utf8')));
       cookies={valuesSearched:values.length,filesSearched:texts.length,valueMatches:texts.filter(text=>values.some(value=>text.includes(value)||text.includes(JSON.stringify(value).slice(1,-1)))).length,fieldMatches:texts.filter(text=>/"(?:key|name)":\s*"(?:set-)?(?:cookie|authorization)"|"(?:set-cookie|cookie|authorization)"\s*:/i.test(text)).length};
       assert.deepEqual([cookies.valueMatches,cookies.fieldMatches],[0,0],'COOKIE_RECORDED');
     }
-    stage='review';await run([process.execPath,cli,'review'],root,60000,decisions.join('\n')+'\n');result.counts.accepted=(await readdir(path.join(root,'.replaylock/cases'))).length;
-    const accepted=await Promise.all((await readdir(path.join(root,'.replaylock/cases'))).sort().map(async file=>JSON.parse(await readFile(path.join(root,'.replaylock/cases',file),'utf8'))));
+    stage='review';await run([process.execPath,cli,'review'],root,60000,decisions.join('\n')+'\n');result.counts.accepted=(await readdir(path.join(root,'.a-bide/cases'))).length;
+    const accepted=await Promise.all((await readdir(path.join(root,'.a-bide/cases'))).sort().map(async file=>JSON.parse(await readFile(path.join(root,'.a-bide/cases',file),'utf8'))));
     // Mid-navigation: a declared hook returned a form navigation that was not idle. A link navigation has no form data.
     const field=(event,name)=>event.kind==='return'&&event.value.kind==='record'?event.value.entries.find(entry=>entry.key===name)?.value:undefined;
     const pending=event=>['loading','submitting'].includes(field(event,'state')?.value)&&field(event,'formData')?.kind==='formData';
@@ -183,7 +183,7 @@ async function runPilot(pin,settings){
     for(const file of databaseFiles)await rm(file,{force:true});
     if(pin.databaseModule)await writeFile(path.join(root,pin.databaseModule),"throw new Error('PILOT_DATABASE_LOADED');\nexport const prisma = undefined;\n");
     stage='offlineReplay';await run([process.execPath,cli,'verify'],root,600000,'',replayEnv);result.offline=true;result.counts.replayed=result.counts.accepted;
-    const cases=await Promise.all((await readdir(path.join(root,'.replaylock/cases'))).map(async file=>JSON.parse(await readFile(path.join(root,'.replaylock/cases',file),'utf8'))));const module=path.join(root,cases[0].locator.module),before=await readFile(module,'utf8');await writeFile(module,'// Behavior-preserving pilot edit\n'+before);
+    const cases=await Promise.all((await readdir(path.join(root,'.a-bide/cases'))).map(async file=>JSON.parse(await readFile(path.join(root,'.a-bide/cases',file),'utf8'))));const module=path.join(root,cases[0].locator.module),before=await readFile(module,'utf8');await writeFile(module,'// Behavior-preserving pilot edit\n'+before);
     stage='refactorReplay';await run([process.execPath,cli,'verify'],root,600000,'',replayEnv);result.counts.refactorSurvived=result.counts.replayed;
     await writeFile(module,before);
     stage='regression';
@@ -197,7 +197,7 @@ async function runPilot(pin,settings){
     const changed=await observe([process.execPath,cli,'verify'],root,600000,'',replayEnv);assert.equal(changed.exitCode,1);assert.match(changed.output,/OUTPUT_MISMATCH/);result.stages.regression.status='passed';result.regressionCodes=['OUTPUT_MISMATCH'];result.counts.regressionsDetected=1;
     await writeFile(regressed.file,regressed.text);
     // Only the edited callable's cases run, so a detection is attributable to them.
-    const caseDirectory=path.join(root,'.replaylock/cases'),allCases=path.join(temporary,'accepted-cases');await rename(caseDirectory,allCases);
+    const caseDirectory=path.join(root,'.a-bide/cases'),allCases=path.join(temporary,'accepted-cases');await rename(caseDirectory,allCases);
     const keepOnly=async callable=>{
       await rm(caseDirectory,{recursive:true,force:true});await mkdir(caseDirectory);
       for(const artifact of cases)if(callableOf(artifact)===callable)await copyFile(path.join(allCases,`${artifact.caseId}.json`),path.join(caseDirectory,`${artifact.caseId}.json`));

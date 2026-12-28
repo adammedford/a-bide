@@ -1,6 +1,6 @@
 # Capturing code whose imports have unsupported effects
 
-A callable stays ineligible when importing its module runs initialization effects that ReplayLock does not support, such as writing globals, registering listeners, or logging.
+A callable stays ineligible when importing its module runs initialization effects that A/bide does not support, such as writing globals, registering listeners, or logging.
 
 ## Why this is out of scope
 

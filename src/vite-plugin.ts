@@ -18,7 +18,7 @@ import { resolveProjectPackageCatalog } from "./project-execution.js";
 import { selectProjectLockfile, type ProjectLockfile } from "./project-lockfile.js";
 import { isTypeScriptSourceFilename, typescriptScriptKind } from "./typescript-script-kind.js";
 
-const replayLockImplementationRoot = realpathSync(
+const abideImplementationRoot = realpathSync(
   path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
 );
 
@@ -27,7 +27,7 @@ interface PackageResolution {
   lockfile?: ProjectLockfile;
 }
 
-export function replaylock(options: { dev?: boolean } = {}): Plugin {
+export function abide(options: { dev?: boolean } = {}): Plugin {
   if (options.dev) return devRecordingPlugin();
   // Activation is a capability, not a mode that can be toggled while Vite is
   // processing a module graph. Snapshot it when the plugin is constructed so
@@ -39,11 +39,11 @@ export function replaylock(options: { dev?: boolean } = {}): Plugin {
   let packageCatalog: PackageCatalog = emptyPackageCatalog;
   let lockfile: ProjectLockfile | undefined;
 
-  const publicRegistryId = "virtual:replaylock/value-adapters";
+  const publicRegistryId = "virtual:a-bide/value-adapters";
   const internalRegistryId = `\0${publicRegistryId}`;
 
   return {
-    name: "replaylock",
+    name: "a-bide",
     enforce: "pre",
     async configResolved(config) {
       resolvedConfig = config;
@@ -76,7 +76,7 @@ export function replaylock(options: { dev?: boolean } = {}): Plugin {
       if (!projectConfiguration) {
         return `import { emptyValueAdapterRegistry } from ${JSON.stringify(adaptersModule)};\nexport const valueAdapterRegistry = emptyValueAdapterRegistry;\n`;
       }
-      return `import { appendFileSync } from "node:fs";\nimport path from "node:path";\nimport configuration from ${JSON.stringify(projectConfiguration)};\nimport { createValueAdapterRegistry, ValueAdapterConfigurationError } from ${JSON.stringify(adaptersModule)};\nlet valueAdapterRegistry;\ntry {\n  valueAdapterRegistry = createValueAdapterRegistry(configuration);\n} catch (error) {\n  if (error instanceof ValueAdapterConfigurationError) {\n    const directory = process.env.REPLAYLOCK_SESSION_DIR;\n    const token = process.env.REPLAYLOCK_SESSION_TOKEN;\n    if (directory && token) appendFileSync(path.join(directory, "adapter-diagnostics.jsonl"), JSON.stringify({ token, code: error.code, message: error.message }) + "\\n", { encoding: "utf8", mode: 0o600 });\n  }\n  throw error;\n}\nexport { valueAdapterRegistry };\n`;
+      return `import { appendFileSync } from "node:fs";\nimport path from "node:path";\nimport configuration from ${JSON.stringify(projectConfiguration)};\nimport { createValueAdapterRegistry, ValueAdapterConfigurationError } from ${JSON.stringify(adaptersModule)};\nlet valueAdapterRegistry;\ntry {\n  valueAdapterRegistry = createValueAdapterRegistry(configuration);\n} catch (error) {\n  if (error instanceof ValueAdapterConfigurationError) {\n    const directory = process.env.A_BIDE_SESSION_DIR;\n    const token = process.env.A_BIDE_SESSION_TOKEN;\n    if (directory && token) appendFileSync(path.join(directory, "adapter-diagnostics.jsonl"), JSON.stringify({ token, code: error.code, message: error.message }) + "\\n", { encoding: "utf8", mode: 0o600 });\n  }\n  throw error;\n}\nexport { valueAdapterRegistry };\n`;
     },
     transform(code, rawId) {
       if (!activation || !resolvedConfig) return null;
@@ -84,10 +84,10 @@ export function replaylock(options: { dev?: boolean } = {}): Plugin {
       const id = rawId.split("?", 1)[0] ?? rawId;
       if (id.includes("/node_modules/") || !isTypeScriptSourceFilename(id)) return null;
       // Vite realpaths linked dependencies before transform, so a consumer's
-      // `node_modules/replaylock` can arrive here as ReplayLock's checkout path.
+      // `node_modules/a-bide` can arrive here as A/bide's checkout path.
       // Permit this package to dogfood its own source, but never let its
       // implementation annotations become capture targets in another project.
-      if (isReplayLockImplementationModule(resolvedConfig.root, id)) return null;
+      if (isAbideImplementationModule(resolvedConfig.root, id)) return null;
 
       const sourceFile = ts.createSourceFile(
         id,
@@ -112,7 +112,7 @@ export function replaylock(options: { dev?: boolean } = {}): Plugin {
       const transformed = new MagicString(code);
       const sourceGraphDigest = digestProjectModules(projectModules);
       const observerBinding = freshObserverBinding(sourceFile);
-      const adapterBinding = freshBinding(sourceFile, "__replaylockValueAdapters");
+      const adapterBinding = freshBinding(sourceFile, "__abideValueAdapters");
 
       for (const capture of [...targets].reverse()) {
         const target = capture.target;
@@ -125,7 +125,7 @@ export function replaylock(options: { dev?: boolean } = {}): Plugin {
         instrumentTarget(transformed, sourceFile, target, metadata, observerBinding, adapterBinding);
       }
 
-      const observerImport = `import { observeCall as ${observerBinding} } from "replaylock/vite/runtime";\n`;
+      const observerImport = `import { observeCall as ${observerBinding} } from "a-bide/vite/runtime";\n`;
       const adapterImport = `import { valueAdapterRegistry as ${adapterBinding} } from ${JSON.stringify(publicRegistryId)};\n`;
       const hashbangEnd = code.startsWith("#!") ? (code.indexOf("\n") + 1 || code.length) : 0;
       if (hashbangEnd === 0) transformed.prepend(observerImport + adapterImport);
@@ -143,10 +143,10 @@ export function replaylock(options: { dev?: boolean } = {}): Plugin {
   };
 }
 
-function isReplayLockImplementationModule(projectRoot: string, modulePath: string): boolean {
+function isAbideImplementationModule(projectRoot: string, modulePath: string): boolean {
   const physicalProjectRoot = physicalPath(projectRoot);
-  if (physicalProjectRoot === replayLockImplementationRoot) return false;
-  const relative = path.relative(replayLockImplementationRoot, physicalPath(modulePath));
+  if (physicalProjectRoot === abideImplementationRoot) return false;
+  const relative = path.relative(abideImplementationRoot, physicalPath(modulePath));
   return relative === "" || (!relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative));
 }
 
@@ -209,8 +209,8 @@ export interface ScanReport {
 
 /**
  * Report every exported function's capture eligibility across the project,
- * whether or not it already carries a `@replaylock` directive, without
- * executing any test or writing anything under `.replaylock/`. This reuses
+ * whether or not it already carries an `@abide` directive, without
+ * executing any test or writing anything under `.a-bide/`. This reuses
  * the same shape recognition and call-graph analysis `record`'s preflight
  * uses; it never launches a second interpretation of policy.
  */
@@ -253,7 +253,7 @@ function scanSourceFile(
       }
       continue;
     }
-    const tags = ownReplaylockTags(statement);
+    const tags = ownAbideTags(statement);
     const parsed = parseSourcePolicy(tags);
     if (parsed.errors.length === 0 && parsed.policy.exclusionReasons.length > 0) {
       findings.push(scanFinding(sourceFile, locatorResolution.source, target.callable, target.exportName, "excluded"));
@@ -483,7 +483,7 @@ function analyzeSourcePolicies(
   const diagnostics: SourceDiagnostic[] = [];
 
   const visit = (node: ts.Node): void => {
-    const tags = ownReplaylockTags(node);
+    const tags = ownAbideTags(node);
     if (tags.length > 0) {
       const parsed = parseSourcePolicy(tags);
       if (parsed.errors.length > 0) {
@@ -561,10 +561,10 @@ function supportedCaptureTarget(node: ts.Node, sourceFile: ts.SourceFile): Captu
   return undefined;
 }
 
-function ownReplaylockTags(node: ts.Node): ts.JSDocTag[] {
+function ownAbideTags(node: ts.Node): ts.JSDocTag[] {
   return ts
     .getJSDocTags(node)
-    .filter((tag) => tag.tagName.text === "replaylock" && tag.parent.parent === node);
+    .filter((tag) => tag.tagName.text === "abide" && tag.parent.parent === node);
 }
 
 function parseSourcePolicy(tags: readonly ts.JSDocTag[]): {
@@ -806,7 +806,7 @@ function instrumentTarget(
 }
 
 function freshObserverBinding(sourceFile: ts.SourceFile): string {
-  return freshBinding(sourceFile, "__replaylockObserve");
+  return freshBinding(sourceFile, "__abideObserve");
 }
 
 function freshBinding(sourceFile: ts.SourceFile, base: string): string {
@@ -918,7 +918,7 @@ function isFile(filePath: string): boolean {
   }
 }
 
-const ignoredProjectDirectories = new Set([".git", ".replaylock", "dist", "node_modules"]);
+const ignoredProjectDirectories = new Set([".git", ".a-bide", ".replaylock", "dist", "node_modules"]);
 
 function projectSourceFiles(projectRoot: string): string[] {
   const files: string[] = [];
@@ -949,8 +949,8 @@ function hasModifier(node: ts.Node, kind: ts.SyntaxKind): boolean {
 }
 
 function activeSession(): { directory: string; token: string } | undefined {
-  const directory = process.env.REPLAYLOCK_SESSION_DIR;
-  const token = process.env.REPLAYLOCK_SESSION_TOKEN;
+  const directory = process.env.A_BIDE_SESSION_DIR;
+  const token = process.env.A_BIDE_SESSION_TOKEN;
   if (!directory || !path.isAbsolute(directory) || !token || !/^[a-f0-9]{64}$/.test(token)) {
     return undefined;
   }

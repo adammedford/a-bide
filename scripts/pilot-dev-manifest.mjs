@@ -19,7 +19,7 @@ export const COUNT_KEYS = ["eligibleNode", "eligibleBrowser", "excludedNode", "e
  * accepted cases that depend on a declaration.
  * Schema 4 adds the database-backed profile loader: replay runs with the database file deleted and its module
  * replaced by one that throws, and the loader's cases are verified against pinned edits.
- * Schema 5 adds authenticated requests: a seeded login and logout, a search of every file ReplayLock wrote for the
+ * Schema 5 adds authenticated requests: a seeded login and logout, a search of every file A/bide wrote for the
  * session's cookie values, and pinned edits of the authentication and search callables.
  */
 export const PILOT_SCHEMA_VERSION = 5;

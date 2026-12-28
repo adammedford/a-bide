@@ -47,8 +47,8 @@ async function record(root, source, args) {
 async function saved(root, observation, configuration = { effects: { external: EXTERNAL } }) {
   const { locator, arguments: args, trace, completion } = observation;
   const artifact = toDevCase(createDevCandidate({ locator, sourceGraphDigest: digest, generation: 'test', environment: 'node', arguments: args, trace, completion }, digest, runtimeProfile('node')));
-  await put(root, `.replaylock/cases/${artifact.caseId}.json`, devArtifactJson(artifact));
-  await put(root, 'replaylock.config.js', `export default ${JSON.stringify(configuration)};`);
+  await put(root, `.a-bide/cases/${artifact.caseId}.json`, devArtifactJson(artifact));
+  await put(root, 'a-bide.config.js', `export default ${JSON.stringify(configuration)};`);
   return artifact;
 }
 const label = `import { useStatus } from 'hooks';\nexport function target(route) { const status = useStatus(route); return status.state !== 'idle' ? status.name + ' is busy' : null; }`;
@@ -86,7 +86,7 @@ test('a recorded declared call replays without loading its module, and logic cha
   assert.match(argument.output, /TRACE_MISMATCH/);
 
   await put(root, 'src/target.js', label);
-  await put(root, 'replaylock.config.js', 'export default {};');
+  await put(root, 'a-bide.config.js', 'export default {};');
   const undeclared = await command(root, ['verify']);
   assert.equal(undeclared.status, 2, undeclared.output);
   assert.match(undeclared.output, /EXTERNAL_UNDECLARED.*hooks#useStatus/);

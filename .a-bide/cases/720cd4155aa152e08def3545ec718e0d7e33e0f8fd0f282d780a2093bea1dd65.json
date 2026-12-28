@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "caseId": "f69d84c38b335c38e233d59c11526a5b108a769a9380f0d9a529cd61df44e6db",
+  "caseId": "720cd4155aa152e08def3545ec718e0d7e33e0f8fd0f282d780a2093bea1dd65",
   "locator": {
     "module": "src/typescript-script-kind.ts",
     "exportName": "isTypeScriptSourceFilename"
@@ -10,7 +10,7 @@
     "items": [
       {
         "kind": "string",
-        "value": "README.md"
+        "value": "sample.ts"
       }
     ]
   },
@@ -18,7 +18,7 @@
     "kind": "return",
     "value": {
       "kind": "boolean",
-      "value": false
+      "value": true
     }
   },
   "comparison": "exact",
@@ -30,7 +30,7 @@
     ],
     "assumption": {
       "reason": "reviewed deterministic RegExp boundary",
-      "fingerprint": "sha256:37b7763ecbc6e039d8712c759b1fe66a5e1cde2a7589dd4ea7d9170908731510",
+      "fingerprint": "sha256:bd906b0216bebf7376f14fb0785e96ccaeb3245b4b40ea96216f92ee09ecf5ff",
       "originalEvidence": [
         {
           "code": "PACKAGE_CALL",
@@ -52,13 +52,13 @@
     }
   },
   "provenance": {
-    "sourceGraphDigest": "sha256:115d7ac7b4b00664f16c18e492ed6a62f73109b58ba7c8b7fe45dea4ffea142d",
-    "lockfileDigest": "sha256:f7526525af2d2e893c63c9056c2dfd868517acb188fa27deadd12a077ea24f72",
+    "sourceGraphDigest": "sha256:20c251cd2f403b2fba8667ff0ff802540bb83e982764a603b92601e0837ec9e2",
+    "lockfileDigest": "sha256:5e034bbc0c64657410bea0d995db0227af9a3ddb82cd60b418f9d066258f6995",
     "runtimeProfile": {
       "node": "v22.19.0",
       "vite": "8.4.4",
       "vitest": "4.1.11",
-      "replaylock": "0.1.0",
+      "abide": "0.1.0",
       "platform": "darwin",
       "architecture": "arm64",
       "timezone": "America/Chicago",
