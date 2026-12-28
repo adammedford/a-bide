@@ -11,7 +11,8 @@ import { scriptPath } from "./process-evidence.mjs";
 // AsyncFunction prefix lines; Vitest's map excludes its same-line prefix.
 const viteArguments = "__vite_ssr_exports__,__vite_ssr_import_meta__,__vite_ssr_import__,__vite_ssr_dynamic_import__,__vite_ssr_exportAll__,__vite_ssr_exportName__";
 const vitestPrefix = `'use strict';async (${viteArguments},__filename,__dirname,module,exports,require)=>{{`;
-const vitePrefix = `(async function anonymous(${viteArguments}\n) {\n"use strict";\n`;
+// Vite 8.4 passes its evaluator one more argument than Vitest's does.
+const vitePrefix = `(async function anonymous(${viteArguments},__rolldown_runtime__\n) {\n"use strict";\n`;
 
 export function sourceVariants(directory) {
   const written = new Map();

@@ -1,7 +1,8 @@
 // Prints what a new process computes for a project: its analysis, and the
-// transform of each module that has targets. Nothing can be reused from an
-// earlier build, so this is the reference for a process that does reuse facts.
-// A second argument names another build's `dist`, to compare two versions.
+// recording and replay transforms of each module that has targets. Nothing can
+// be reused from an earlier build, so this is the reference for a process that
+// does reuse facts. Takes one JSON argument, { root, options, environment, dist },
+// where `dist` is the build to run; name another build's to compare versions.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -12,7 +13,8 @@ export function analyzeAndTransform(cache, { root, options, environment }) {
   const modules = [...new Set(analysis.targets.map(target => target.locator.module))];
   const transforms = modules.map(module => {
     const id = path.join(root, module);
-    return cache.transformAuthored({ root, id, code: readFileSync(id, 'utf8'), environment, generation: '0000000001', options });
+    const input = { root, id, code: readFileSync(id, 'utf8'), environment, generation: '0000000001', options };
+    return { module, recording: cache.transformAuthored(input), replay: cache.transform({ ...input, replay: true }) };
   });
   return JSON.stringify({ analysis, transforms });
 }

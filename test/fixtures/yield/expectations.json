@@ -499,6 +499,8 @@
       "src/externals.ts#bindingReturned": ["FUNCTION_VALUE"],
       "src/externals.ts#memberRead": ["FUNCTION_VALUE"],
       "src/externals.ts#scalarBinding": ["FUNCTION_VALUE"],
+      "src/externals.ts#shorthandDefault": ["FUNCTION_VALUE"],
+      "src/externals.ts#shorthandValue": ["FUNCTION_VALUE"],
       "src/externals.ts#namespaceValue": ["FUNCTION_VALUE"],
       "src/externals.ts#computedMember": ["UNKNOWN_CALL"],
       "src/externals.ts#optionalCall": ["UNKNOWN_CALL"],

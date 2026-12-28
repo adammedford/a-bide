@@ -30,7 +30,7 @@
     ],
     "assumption": {
       "reason": "reviewed deterministic TypeScript ScriptKind boundary",
-      "fingerprint": "sha256:27882279e2645a8330413423f91164af46380fd0bfa3d38628c72b523a53f5c5",
+      "fingerprint": "sha256:8678a59bbfd4cf4e88d1364d36738f257a0efe61ad19c63e297d2ee41248751f",
       "originalEvidence": [
         {
           "code": "PACKAGE_CALL",
@@ -95,10 +95,10 @@
   },
   "provenance": {
     "sourceGraphDigest": "sha256:115d7ac7b4b00664f16c18e492ed6a62f73109b58ba7c8b7fe45dea4ffea142d",
-    "lockfileDigest": "sha256:fd482d428384bb0d7af1aa72f5b8f37aabf5af75647f8831d8bb948f78b03538",
+    "lockfileDigest": "sha256:f7526525af2d2e893c63c9056c2dfd868517acb188fa27deadd12a077ea24f72",
     "runtimeProfile": {
       "node": "v22.19.0",
-      "vite": "8.2.2",
+      "vite": "8.4.4",
       "vitest": "4.1.11",
       "abide": "0.1.0",
       "platform": "darwin",

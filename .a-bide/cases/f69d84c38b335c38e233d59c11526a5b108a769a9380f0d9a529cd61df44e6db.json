@@ -30,7 +30,7 @@
     ],
     "assumption": {
       "reason": "reviewed deterministic RegExp boundary",
-      "fingerprint": "sha256:2c71aeed68d9fc6c59bcb60a948eb28da9641c9a621b8299c1a1530dc9496ca6",
+      "fingerprint": "sha256:37b7763ecbc6e039d8712c759b1fe66a5e1cde2a7589dd4ea7d9170908731510",
       "originalEvidence": [
         {
           "code": "PACKAGE_CALL",
@@ -53,10 +53,10 @@
   },
   "provenance": {
     "sourceGraphDigest": "sha256:115d7ac7b4b00664f16c18e492ed6a62f73109b58ba7c8b7fe45dea4ffea142d",
-    "lockfileDigest": "sha256:fd482d428384bb0d7af1aa72f5b8f37aabf5af75647f8831d8bb948f78b03538",
+    "lockfileDigest": "sha256:f7526525af2d2e893c63c9056c2dfd868517acb188fa27deadd12a077ea24f72",
     "runtimeProfile": {
       "node": "v22.19.0",
-      "vite": "8.2.2",
+      "vite": "8.4.4",
       "vitest": "4.1.11",
       "abide": "0.1.0",
       "platform": "darwin",
