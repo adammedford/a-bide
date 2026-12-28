@@ -671,7 +671,7 @@ export function buildDevProject(rootInput: string, options: ResolvedDevOptions, 
   const externalReference = (node: ts.Identifier, bindings = externalBindings): ExternalBinding & { expression: ts.Node } | undefined => {
     const item = bindings.get(node.getSourceFile())?.get(node.text);
     if (!item || !referenceIdentifier(node)) return undefined;
-    const own = ts.isShorthandPropertyAssignment(node.parent) ? checker.getShorthandAssignmentValueSymbol(node.parent) : symbolAt(node);
+    const own = ownSymbol(node);
     if (own?.declarations?.[0] !== item.node) return undefined;
     const site = expressionSite(node), parent = site.parent;
     if ("binding" in item) return { ...item.binding, expression: site };

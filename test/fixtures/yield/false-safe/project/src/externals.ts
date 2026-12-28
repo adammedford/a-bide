@@ -11,6 +11,8 @@ export function bindingAlias(name: string) { const read = useCurrent; return rea
 export function bindingReturned() { return client; }
 export function memberRead() { return client.user; }
 export function scalarBinding(count: number) { return count > limit; }
+export function shorthandDefault(given: { most?: number }) { let most; ({ most = limit } = given); return most; }
+export function shorthandValue() { return { limit }; }
 export function namespaceValue(name: string) { return [hooks.useCurrent, name]; }
 export function computedMember(kind: string) { return client[kind].find({ id: "a" }); }
 export function optionalCall(name: string) { return useCurrent?.(name); }
