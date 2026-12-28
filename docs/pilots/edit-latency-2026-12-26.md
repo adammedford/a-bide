@@ -46,6 +46,31 @@ Three edits per build in a warm session, with timestamps added to the developmen
 
 The second "before" edit is left out: the file watcher reported it twice, so it was analyzed twice.
 
+### Reading the profiles
+
+A temporary script, not kept in the repository, ran the Epic Stack development server with a recording session active and opened `/users?search=kody` in Chromium through Playwright. It then changed the page's heading three times and waited for each new heading to appear. For these runs only, `dist/dev-server.js` was edited to print a timestamp at the points below. Both builds got the same edited server file, so they differ only in the rest of `dist`. The cached Vite dependencies were deleted before each run.
+
+A number after `+` is milliseconds since the script began writing the changed file. Other numbers are durations or counts.
+
+| Field | Meaning |
+|---|---|
+| `visible` | The new heading is rendered in the page |
+| `hot` | ReplayLock starts handling the change. It appears twice if the watcher reported the change twice |
+| `invalidated` | The old analysis is discarded, before the configuration is reloaded |
+| `config` | The configuration is reloaded, and analysis starts |
+| `analyzed` | Server and browser analysis have both finished |
+| `reload` | The full-page reload is about to be sent to the browser |
+| `newdoc` | The reloaded document starts running scripts |
+| `transforms` | ReplayLock transform calls that started before the heading was visible |
+| `slowest` | The longest of those calls |
+| `last` | When the last of them finished, which can be after `visible` |
+| `transform wait: union` | Time during which at least one of those calls was running. Overlaps count once |
+| `first` | When the first of them started |
+| `node`, `browser` | How many were for the server and for the browser |
+| `plain reload … response` | Time until the server answers when the page is loaded again 2 s later with no edit |
+
+`visible` and `newdoc` come from the browser's clock and the rest from Node's, on the same machine. Printing the timestamps adds a little time.
+
 ## The change
 
 - Facts that depend only on one file's unchanged text are kept between edits, keyed by the parsed file.

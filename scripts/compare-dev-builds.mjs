@@ -30,6 +30,7 @@ const edit = async (file, from, to) => {
 const restore = async file => writeFile(path.join(root, file), await text(file));
 const page = 'app/routes/users/index.tsx', helper = 'app/utils/misc.tsx', invariant = 'node_modules/@epic-web/invariant/package.json', configuration = 'replaylock.config.mjs';
 const signature = 'export function getErrorMessage(error: unknown) {';
+/** A step's name, its edit, and whether that edit changes the configuration. */
 const steps = [
   ['start', async () => {}],
   ['change visible text', () => edit(page, 'Epic Notes Users', 'Epic Notes Users Benchmark')],
@@ -46,8 +47,8 @@ const steps = [
     await writeFile(path.join(root, invariant), JSON.stringify({ ...manifest, exports: './missing.js' }));
   }],
   ['restore the package', () => restore(invariant)],
-  ['change the configuration', async () => { await text(configuration); await writeFile(path.join(root, configuration), 'export default {effects:{external:["react-router#useNavigation"],randomness:false}};\n'); }],
-  ['restore the configuration', () => restore(configuration)],
+  ['change the configuration', async () => { await text(configuration); await writeFile(path.join(root, configuration), 'export default {effects:{external:["react-router#useNavigation"],randomness:false}};\n'); }, { reconfigures: true }],
+  ['restore the configuration', () => restore(configuration), { reconfigures: true }],
 ];
 assert.equal(await readFile(path.join(root, added)).then(() => true, () => false), false, `${added} already exists`);
 
@@ -55,14 +56,14 @@ const report = { schemaVersion: 1, generatedAt: new Date().toISOString(), node: 
 for (const [name, dist] of [['old', oldDist], ['new', newDist]]) report.builds[name] = Object.fromEntries(await Promise.all(['dev-analysis.js', 'dev-transform.js', 'dev-project-cache.js'].map(async file => [file, sha256(await readFile(path.join(dist, file)))])));
 let options;
 try {
-  for (const [name, apply] of steps) {
+  for (const [name, apply, { reconfigures = false } = {}] of steps) {
     await apply();
-    if (!options || name.includes('configuration')) ({ options } = await loadDevConfiguration(root));
+    if (!options || reconfigures) ({ options } = await loadDevConfiguration(root));
     const reference = Promise.all(environments.map(environment => promisify(execFile)(process.execPath, [fresh, JSON.stringify({ root, options, environment, dist: oldDist })], { maxBuffer: 256 * 1024 * 1024 })));
     const reused = environments.map(environment => analyzeAndTransform(createDevProjectCache(root, options), { root, options, environment }));
     for (const [index, { stdout }] of (await reference).entries()) {
       const { analysis, transforms } = JSON.parse(reused[index]);
-      report.steps.push({ name, environment: environments[index], identical: stdout === reused[index], targets: analysis.targets.length, diagnostics: analysis.diagnostics.length, transformed: transforms.filter(Boolean).length, bytes: Buffer.byteLength(stdout), sha256: sha256(stdout) });
+      report.steps.push({ name, environment: environments[index], identical: stdout === reused[index], targets: analysis.targets.length, diagnostics: analysis.diagnostics.length, transformed: transforms.filter(item => item.recording).length, replayed: transforms.filter(item => item.replay).length, bytes: Buffer.byteLength(stdout), sha256: sha256(stdout) });
       const row = report.steps.at(-1);
       console.log(`${row.identical ? 'same' : 'DIFFERENT'}  ${name} (${row.environment}): ${row.targets} targets, ${row.diagnostics} diagnostics`);
     }

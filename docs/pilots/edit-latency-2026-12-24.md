@@ -43,4 +43,4 @@ Run 3 was the quietest and missed by only 4 ms, so a run on an idle machine coul
 
 The [#72 final report](responsiveness-final.json) probably still passes when corrected: its edits with ReplayLock had a median of 2,044 ms, about 1.7 s above its fastest edit without it (369 ms).
 
-The budget is unchanged. [#139](https://github.com/adammedford/replay-lock/issues/139) covers making edits faster; its [result](edit-latency-2026-12-26.md) meets the budget.
+The budget is unchanged. [#139](https://github.com/adammedford/replay-lock/issues/139) covers making edits faster; its [result](edit-latency-2026-12-26.md) meets the budget on a quiet host.

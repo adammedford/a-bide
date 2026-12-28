@@ -279,5 +279,9 @@ test('facts reused between edits never change the result of a fresh process', as
   for(const name of ['make a body unsafe','make a constant writable','add an import','shadow it with an effect at load','delete that file','change a package entry'])assert.ok(!targets(name).includes('src/main.js#main'),name);
   for(const name of ['change a body','undo','add the file it names','remove the import','edit the package source'])assert.ok(targets(name).includes('src/main.js#main'),name);
   assert.ok(!targets('edit the package source').includes('src/main.js#found'));assert.ok(targets('change the options').includes('src/main.js#found'),'declaring a call changes what qualifies');
+  for(const result of seen.get('change the options').split('\n')) {
+    const {recording,replay}=JSON.parse(result).transforms.find(item=>item.module==='src/main.js');
+    assert.match(recording.code,/from '\.\/data\.js'/);assert.doesNotMatch(replay.code,/from '\.\/data\.js'/,'replay output must differ, or comparing it proves nothing');
+  }
   assert.equal(seen.get('undo'),seen.get('start'));assert.equal(seen.get('undo again'),seen.get('start'));
 });
