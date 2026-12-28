@@ -38,8 +38,8 @@ export function recorder(configuration) {
     assert.ok(observation);
     const { locator, arguments: args, trace, completion } = observation;
     const artifact = toDevCase(createDevCandidate({ locator, sourceGraphDigest: digest, generation: 'test', environment: 'node', arguments: args, trace, completion }, digest, runtimeProfile('node')));
-    await put(root, `.replaylock/cases/${artifact.caseId}.json`, devArtifactJson(artifact));
-    await put(root, 'replaylock.config.js', `export default ${JSON.stringify(options)};`);
+    await put(root, `.a-bide/cases/${artifact.caseId}.json`, devArtifactJson(artifact));
+    await put(root, 'a-bide.config.js', `export default ${JSON.stringify(options)};`);
     return artifact;
   }
   /** Verifies the saved cases against one edit of the source. */

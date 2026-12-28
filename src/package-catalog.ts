@@ -1,5 +1,5 @@
 import { types as utilTypes } from "node:util";
-import type { ReplayLockConfiguration } from "./adapters.js";
+import type { AbideConfiguration } from "./adapters.js";
 import { TrustedPackageConfigurationError } from "./trusted-package-error.js";
 import { isObject } from "./model.js";
 import type { ProjectLockfile } from "./project-lockfile.js";
@@ -25,7 +25,7 @@ const versionPattern = /^\d+\.\d+\.\d+$/;
 
 /** Structural + duplicate + semver-range validation. Mirrors the defensive posture used for valueAdapters. */
 export function validateTrustedPackages(
-  configuration: ReplayLockConfiguration | undefined,
+  configuration: AbideConfiguration | undefined,
 ): PackageCatalog {
   const configured = readConfiguredTrustedPackages(configuration);
   const entries: PackageCatalogEntry[] = [];
@@ -420,7 +420,7 @@ function compareVersions(left: [number, number, number], right: [number, number,
 }
 
 function readConfiguredTrustedPackages(
-  configuration: ReplayLockConfiguration | undefined,
+  configuration: AbideConfiguration | undefined,
 ): unknown[] {
   if (configuration === undefined) return [];
   if (

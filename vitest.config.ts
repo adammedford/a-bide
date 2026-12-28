@@ -1,8 +1,8 @@
 import { defineConfig } from "vitest/config";
-import { replaylock } from "replaylock/vite";
+import { abide } from "a-bide/vite";
 
 export default defineConfig({
-  plugins: [replaylock()],
+  plugins: [abide()],
   test: {
     include: ["test/dogfood/**/*.test.ts"],
   },

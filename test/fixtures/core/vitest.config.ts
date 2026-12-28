@@ -1,7 +1,7 @@
-import { replaylock } from "replaylock/vite";
+import { abide } from "a-bide/vite";
 
 export default {
-  plugins: [replaylock()],
+  plugins: [abide()],
   test: {
     globals: true,
     include: ["test/**/*.test.ts"],

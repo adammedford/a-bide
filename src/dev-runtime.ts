@@ -57,7 +57,7 @@ interface State {
   /** The first member of a replayed Request read without a recording; application code may have caught the throw. */
   requestRead?: string | undefined;
 }
-const realmKey = Symbol.for("replaylock.dev.runtime.v2");
+const realmKey = Symbol.for("a-bide.dev.runtime.v2");
 const realm = globalThis as typeof globalThis & { [realmKey]?: State };
 const state: State = realm[realmKey] ??= {
   configuration: undefined, accepting: false, current: undefined, suspended: 0,

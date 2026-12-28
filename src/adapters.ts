@@ -19,7 +19,7 @@ export interface ValueAdapterDefinition<Value extends object> {
   readonly deserialize: (payload: unknown) => Value;
 }
 
-const adapterBrand: unique symbol = Symbol("ReplayLockValueAdapter");
+const adapterBrand: unique symbol = Symbol("AbideValueAdapter");
 
 export interface ValueAdapter<Value extends object = object>
   extends ValueAdapterDefinition<Value> {
@@ -37,7 +37,7 @@ export interface TrustedPackage {
   readonly exports: readonly TrustedPackageExport[];
 }
 
-export interface ReplayLockConfiguration extends DevOptions {
+export interface AbideConfiguration extends DevOptions {
   readonly valueAdapters: readonly ValueAdapter[];
   readonly trustedPackages: readonly TrustedPackage[];
 }
@@ -104,20 +104,20 @@ export function defineValueAdapter<Value extends object>(
   });
 }
 
-const replayLockConfigurationKeys = new Set(["valueAdapters", "trustedPackages", "capture", "effects"]);
+const abideConfigurationKeys = new Set(["valueAdapters", "trustedPackages", "capture", "effects"]);
 
-export function defineReplayLock(
+export function defineAbide(
   configuration: DevOptions & {
     readonly valueAdapters?: readonly ValueAdapter[];
     readonly trustedPackages?: readonly TrustedPackage[];
   } = {},
-): ReplayLockConfiguration {
+): AbideConfiguration {
   if (utilTypes.isProxy(configuration)) {
     throw configurationError("VALUE_ADAPTER_DEFINITION_INVALID", "configuration must not be a Proxy");
   }
   const descriptors = Object.getOwnPropertyDescriptors(configuration);
   const keys = Reflect.ownKeys(descriptors);
-  if (keys.some((key) => typeof key !== "string" || !replayLockConfigurationKeys.has(key))) {
+  if (keys.some((key) => typeof key !== "string" || !abideConfigurationKeys.has(key))) {
     throw configurationError("VALUE_ADAPTER_DEFINITION_INVALID", "configuration has unsupported properties");
   }
   const adapterDescriptor = descriptors.valueAdapters;
@@ -137,7 +137,7 @@ export function defineReplayLock(
 }
 
 export function createValueAdapterRegistry(
-  configuration: ReplayLockConfiguration | undefined,
+  configuration: AbideConfiguration | undefined,
 ): ValueAdapterRegistry {
   const configured = readConfiguredAdapters(configuration);
   const adapters: ValueAdapter[] = [];
@@ -171,7 +171,7 @@ export function createValueAdapterRegistry(
   });
 }
 
-function readConfiguredAdapters(configuration: ReplayLockConfiguration | undefined): ValueAdapter[] {
+function readConfiguredAdapters(configuration: AbideConfiguration | undefined): ValueAdapter[] {
   if (configuration === undefined) return [];
   if ((typeof configuration !== "object" && typeof configuration !== "function") || configuration === null || utilTypes.isProxy(configuration)) {
     throw configurationError("VALUE_ADAPTER_DEFINITION_INVALID", "configuration must be an ordinary object");

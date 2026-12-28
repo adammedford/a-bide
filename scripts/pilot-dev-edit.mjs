@@ -1,17 +1,17 @@
 /** Wire the pinned application's existing HTTP listener into Vite middleware mode. */
 export function attachEpicMiddlewareHost(source) {
   const replacements = [
-    ["const app = express()", "const app = express()\nconst replaylockPilotHttpServer = createReplaylockPilotHttpServer(app)"],
-    ["server: { middlewareMode: true }", "server: { middlewareMode: { server: replaylockPilotHttpServer }, hmr: { server: replaylockPilotHttpServer } }"],
-    ["const server = app.listen(portToUse, () => {", "const server = replaylockPilotHttpServer.listen(portToUse, '127.0.0.1', () => {"],
+    ["const app = express()", "const app = express()\nconst abidePilotHttpServer = createAbidePilotHttpServer(app)"],
+    ["server: { middlewareMode: true }", "server: { middlewareMode: { server: abidePilotHttpServer }, hmr: { server: abidePilotHttpServer } }"],
+    ["const server = app.listen(portToUse, () => {", "const server = abidePilotHttpServer.listen(portToUse, '127.0.0.1', () => {"],
   ];
-  if (source.includes('replaylockPilotHttpServer')) throw new Error('PILOT_HOST_SOURCE_CHANGED');
+  if (source.includes('abidePilotHttpServer')) throw new Error('PILOT_HOST_SOURCE_CHANGED');
   let output = source;
   for (const [before, after] of replacements) {
     if (output.split(before).length !== 2) throw new Error('PILOT_HOST_SOURCE_CHANGED');
     output = output.replace(before, after);
   }
-  return "import { createServer as createReplaylockPilotHttpServer } from 'node:http'\n" + output;
+  return "import { createServer as createAbidePilotHttpServer } from 'node:http'\n" + output;
 }
 
 const callableName=(node,ts)=>{const bound=node.name??(ts.isVariableDeclaration(node.parent)?node.parent.name:undefined);return bound&&ts.isIdentifier(bound)?bound.text:undefined;};

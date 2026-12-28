@@ -137,7 +137,7 @@ function runAcceptancePass(files, concurrency, junit, assertPass = true) {
     cwd: root,
     encoding: "utf8",
     stdio: "inherit",
-    env: { ...process.env, REPLAYLOCK_VERIFICATION_BUILD_READY: "1" },
+    env: { ...process.env, A_BIDE_VERIFICATION_BUILD_READY: "1" },
   });
   if (result.error) throw result.error;
   if (assertPass) assert.equal(result.status, 0, "locked V1 black-box acceptance suite failed");
