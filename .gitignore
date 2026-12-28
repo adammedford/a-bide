@@ -8,6 +8,8 @@ dist/
 .a-bide/catalog/
 .a-bide/dev/
 .a-bide/conformance-failures/
+# Recordings made before the rename from ReplayLock
+.replaylock/
 .unlazy/
 .unlazy-hook-state.json
 /GATES.md

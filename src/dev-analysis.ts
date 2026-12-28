@@ -101,7 +101,7 @@ class DevProblems extends Set<string> {
 }
 
 const builtins = new Set(builtinModules.map((name) => name.replace(/^node:/, "")));
-const ignoredDirectories = new Set(["node_modules", ".git", ".a-bide", ".unlazy", "dist", "coverage", ".vite", ".next"]);
+const ignoredDirectories = new Set(["node_modules", ".git", ".a-bide", ".replaylock", ".unlazy", "dist", "coverage", ".vite", ".next"]);
 const coveredFindingCodes = new Set(["CLOCK_ACCESS", "RANDOMNESS", "IO", "ENVIRONMENT_DEPENDENCE", "LOCALE_DEPENDENCE"]);
 /**
  * What trust in a package export never waives. Trust stands in for code analysis

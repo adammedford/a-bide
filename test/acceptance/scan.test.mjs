@@ -102,6 +102,23 @@ test("scan exits 0 on a project with zero eligible functions and requires no Vit
 // call being unresolvable -- an UNKNOWN_CALL, which `@abide assume-pure`
 // is allowed to discharge. A refuting effect must refute wherever it is written,
 // otherwise moving it one closure deep silently defeats the assertion.
+test("scan skips state left by A/bide and by its former name, ReplayLock", async () => {
+  const project = await mkdtemp(path.join(os.tmpdir(), "a-bide-scan-state-"));
+  try {
+    await writeFile(path.join(project, "package.json"), '{"type":"module"}\n');
+    for (const directory of ["src", ".a-bide/verify", ".replaylock/verify"]) {
+      await mkdir(path.join(project, directory), { recursive: true });
+      await writeFile(path.join(project, directory, "a.ts"), "export function add(a: number, b: number): number { return a + b; }\n");
+    }
+    const result = spawnSync(process.execPath, [cliPath, "scan"], { cwd: project, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /src\/a\.ts/);
+    assert.doesNotMatch(result.stdout, /\.a-bide|\.replaylock/);
+  } finally {
+    await rm(project, { recursive: true, force: true });
+  }
+});
+
 test("an effect inside a nested callback refutes exactly like the same effect written directly", async () => {
   const project = await mkdtemp(path.join(os.tmpdir(), "a-bide-scan-nested-"));
   try {

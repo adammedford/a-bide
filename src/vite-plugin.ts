@@ -918,7 +918,7 @@ function isFile(filePath: string): boolean {
   }
 }
 
-const ignoredProjectDirectories = new Set([".git", ".a-bide", "dist", "node_modules"]);
+const ignoredProjectDirectories = new Set([".git", ".a-bide", ".replaylock", "dist", "node_modules"]);
 
 function projectSourceFiles(projectRoot: string): string[] {
   const files: string[] = [];
