@@ -20,7 +20,7 @@ Observation-scoped blocks such as `SENSITIVE_VALUE`, `MUTATED_INPUT`, `UNSUPPORT
 
 ## Plugin activation
 
-`PLUGIN_NOT_ACTIVE` means `record` never received the A/bide Vite plugin handshake. Confirm that the command after `--` uses Vitest, the loaded config imports `a-bide` from `a-bide/vite`, and `plugins: [abide()]` is present. Check monorepo working directories and alternate config flags. A valid handshake with eligible targets but zero invocations is not an activation failure.
+`PLUGIN_NOT_ACTIVE` means `record` never received the A/bide Vite plugin handshake. Confirm that the command after `--` uses Vitest, the loaded config imports `abide` from `a-bide/vite`, and `plugins: [abide()]` is present. Check monorepo working directories and alternate config flags. A valid handshake with eligible targets but zero invocations is not an activation failure.
 
 ## Stale assumptions
 
