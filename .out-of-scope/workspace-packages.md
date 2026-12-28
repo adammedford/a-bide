@@ -1,6 +1,6 @@
 # Running from a workspace package
 
-ReplayLock works on one project directory with its own lockfile. It does not support a package inside a workspace (monorepo) whose lockfile is in a parent directory.
+A/bide works on one project directory with its own lockfile. It does not support a package inside a workspace (monorepo) whose lockfile is in a parent directory.
 
 ## Why this is out of scope
 

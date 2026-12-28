@@ -1,6 +1,6 @@
 # Wider analysis in the annotated (V1) workflow
 
-ReplayLock does not widen what the V1 static analyzer accepts as safe. V1 is the annotated workflow: `scan` without `--dev`, and cases recorded through Vitest. It gets maintenance and bug fixes only.
+A/bide does not widen what the V1 static analyzer accepts as safe. V1 is the annotated workflow: `scan` without `--dev`, and cases recorded through Vitest. It gets maintenance and bug fixes only.
 
 ## Why this is out of scope
 
@@ -17,9 +17,9 @@ export function requirePositive(value: number): number {
 
 `scan --dev` reports the same function as eligible in both realms. V2 keeps its own catalog of built-ins, separate from V1's.
 
-Widening V1 also has a cost. Its catalog version is part of every `@replaylock assume-pure` fingerprint, so adding a constructor makes existing assumptions stale.
+Widening V1 also has a cost. Its catalog version is part of every `@abide assume-pure` fingerprint, so adding a constructor makes existing assumptions stale.
 
-The V1 result is cautious, not wrong. A V1 user can still add `@replaylock assume-pure`.
+The V1 result is cautious, not wrong. A V1 user can still add `@abide assume-pure`.
 
 A V1 result that wrongly calls an unsafe function safe is a bug, and is in scope.
 
