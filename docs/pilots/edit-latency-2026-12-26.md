@@ -50,6 +50,8 @@ The second "before" edit is left out: the file watcher reported it twice, so it 
 
 A temporary script, not kept in the repository, ran the Epic Stack development server with a recording session active and opened `/users?search=kody` in Chromium through Playwright. It then changed the page's heading three times and waited for each new heading to appear. For these runs only, `dist/dev-server.js` was edited to print a timestamp at the points below. Both builds got the same edited server file, so they differ only in the rest of `dist`. The cached Vite dependencies were deleted before each run.
 
+The repository and its history don't record this procedure or define the fields. Both descriptions come from the script and server changes in the maintainer's local session log of 25–26 December 2026, so they can't be checked from the repository alone.
+
 A number after `+` is milliseconds since the script began writing the changed file. Other numbers are durations or counts.
 
 | Field | Meaning |
