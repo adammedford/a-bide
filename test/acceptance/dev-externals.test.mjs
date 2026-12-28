@@ -217,6 +217,20 @@ test('replay rewrites every import and export form to stubs, whose touch fails e
   assert.equal(await replayDevTrace([], () => 1), 1);
 });
 
+test('a declared constant used as a shorthand default is refused like any other use of its value', async t => {
+  const source = `import { limit } from './limits.js';
+export function byDefault(given) { let most; ({ most = limit } = given); return most; }
+export function inLoop(all) { let most; for ({ most = limit } of all) { } return most; }
+export function asProperty() { return { limit }; }
+export function ownDefault(given) { const three = 3; let most; ({ most = three } = given); return most; }`;
+  const root = await fixture(t, { 'src/limits.js': 'export const limit = 3;', 'src/target.js': source });
+  const analyzed = external => {
+    const { targets, diagnostics } = transformDevSource({ root, id: path.join(root, 'src/target.js'), code: source, environment: 'node', generation: 'test', options: resolveDevOptions({ effects: { external } }) });
+    return { eligible: targets.map(item => item.locator.namePath[0]).sort(), refused: diagnostics.filter(item => item.code === 'FUNCTION_VALUE').map(item => item.locator.namePath[0]).sort() };
+  };
+  assert.deepEqual(analyzed(undefined), { eligible: ['asProperty', 'byDefault', 'inLoop', 'ownDefault'], refused: [] });
+  assert.deepEqual(analyzed(['./src/limits.js#limit']), { eligible: ['ownDefault'], refused: ['asProperty', 'byDefault', 'inLoop'] });
+});
 test('argument mutation and results with methods block the recording', async t => {
   const root = await fixture(t, hooks);
   const mutated = await record(root, `import { tag } from 'hooks';\nexport function target(id) { const record = { id }; return tag(record); }`, ['a']);
