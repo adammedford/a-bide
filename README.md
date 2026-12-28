@@ -38,11 +38,13 @@ git clone https://github.com/adammedford/replay-lock a-bide
 cd a-bide && npm ci && npm run build && npm pack
 ```
 
-In a project that uses Vitest:
+In a project that uses Vitest, install the tarball with npm 11.6.2:
 
 ```sh
-npm install --save-dev /path/to/a-bide/a-bide-0.1.0.tgz
+npx npm@11.6.2 install --save-dev /path/to/a-bide/a-bide-0.1.0.tgz
 ```
+
+An npm bug makes some older versions, including 10.9.3 and 11.5.2, stop with `Cannot read properties of null (reading 'edgesOut')`.
 
 **1. Add the plugin** to `vitest.config.ts`:
 
@@ -77,7 +79,7 @@ npx a-bide verify                 # replay the accepted ones
 OUTPUT_MISMATCH src/shipping.ts#shippingFor: $: expected 0; received 799
 ```
 
-Commit `.a-bide/cases/` and run `verify` [in CI](docs/ci.md).
+Commit `.a-bide/cases/` and run `verify` [in CI](docs/ci.md). Until A/bide is on npm, CI also needs the tarball: copy it into your project before installing it, commit it, and use the same npm version for `npm ci`.
 
 ## When to use it
 
@@ -105,6 +107,8 @@ Measured on pinned revisions of public applications, limits included:
 
 > [!WARNING]
 > **Pre-release.** A/bide runs only on Node 22, isn't published to npm, and may change its case format without a migration. It was called ReplayLock until December 2026.
+
+Before broader adoption, use the telemetry-free [manual pilot checklist](docs/pilot-checklist.md). Record measures locally, discuss false-safe findings explicitly, and expand scope only from observed blockers.
 
 There are two ways to record. Both use the same review and verify steps.
 
@@ -313,8 +317,6 @@ export default defineAbide({
 ```
 
 A catalogued match contributes `TRUSTED_PACKAGE_CALL` evidence, visible in `review` output and persisted in the accepted case, instead of falling through to unknown evidence. A version bump outside the declared range, or removal of the catalog entry, reverts the call to unknown and fails `verify` closed. See [Trusted Packages](docs/trusted-packages.md) for the full scope, the `unpinned` escape hatch, and the current npm-only version-resolution limitation.
-
-Before broader adoption, use the telemetry-free [manual pilot checklist](docs/pilot-checklist.md). Record measures locally, discuss false-safe findings explicitly, and expand scope only from observed blockers.
 
 </details>
 
