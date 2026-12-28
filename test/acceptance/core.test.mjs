@@ -105,7 +105,7 @@ test("one explicit acceptance creates one deterministic case and no generated te
     assert.match(artifact.provenance.lockfileDigest, /^sha256:[a-f0-9]{64}$/);
     assert.deepEqual(artifact.provenance.runtimeProfile, {
       node: process.version,
-      vite: "8.2.2",
+      vite: "8.4.4",
       vitest: "4.1.11",
       replaylock: "0.1.0",
       platform: process.platform,
