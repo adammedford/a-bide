@@ -44,9 +44,9 @@ assert.ok(gitignore.includes(".a-bide/validate/"));
 assert.equal(gitignore.includes(".a-bide/"), false, "accepted cases must remain committable");
 
 const expected = {
-  "magic-string": "1.4.5",
+  "magic-string": "1.5.3",
   typescript: "6.0.3",
-  vite: "8.4.4",
+  vite: "8.4.6",
   vitest: "4.1.11",
   "@types/node": "22.20.1",
   "@jridgewell/sourcemap-codec": "1.5.5",

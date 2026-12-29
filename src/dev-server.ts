@@ -377,7 +377,10 @@ export function devRecordingPlugin(): Plugin {
           const seen = new Set<Parameters<typeof graph.invalidateModule>[0]>();
           // Vite soft invalidation clears evaluated SSR state while retaining
           // unchanged transform output. Capture modules below invalidate hard.
-          for (const module of graph.idToModuleMap.values()) graph.invalidateModule(module, seen, undefined, false, true);
+          // Vite 8.4.6 still accepts softInvalidate but marks it internal, so its
+          // types omit it. Check this call when upgrading Vite.
+          const invalidate = graph.invalidateModule.bind(graph) as (...args: [...Parameters<typeof graph.invalidateModule>, softInvalidate: boolean]) => void;
+          for (const module of graph.idToModuleMap.values()) invalidate(module, seen, undefined, false, true);
         }
         invalidateCaptureModules([context.file, ...instrumentedFiles]);
         const previousConfiguration = configuration;
