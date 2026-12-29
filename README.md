@@ -9,7 +9,7 @@
 
 Record what your functions do, review each result once, and fail CI when one changes.
 
-[![CI](https://github.com/adammedford/replay-lock/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adammedford/replay-lock/actions/workflows/ci.yml)
+[![CI](https://github.com/adammedford/a-bide/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adammedford/a-bide/actions/workflows/ci.yml)
 [![Node.js 22](https://img.shields.io/badge/node-22-0969da)](#status)
 [![MIT license](https://img.shields.io/badge/license-MIT-59636e)](LICENSE)
 [![No telemetry](https://img.shields.io/badge/telemetry-none-59636e)](#artifacts-and-privacy)
@@ -34,7 +34,7 @@ It isn't session replay, and it never updates an accepted case on its own.
 A/bide isn't on npm yet, so build it from a clone. You need Node 22.
 
 ```sh
-git clone https://github.com/adammedford/replay-lock a-bide
+git clone https://github.com/adammedford/a-bide
 cd a-bide && npm ci && npm run build && npm pack
 ```
 

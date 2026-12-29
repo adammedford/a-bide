@@ -17,10 +17,10 @@ assert.equal(packageJson.packageManager, "npm@11.5.2");
 assert.equal(packageJson.private, true, "open-source hosting must not enable npm publication");
 assert.deepEqual(packageJson.repository, {
   type: "git",
-  url: "git+https://github.com/adammedford/replay-lock.git",
+  url: "git+https://github.com/adammedford/a-bide.git",
 });
-assert.equal(packageJson.homepage, "https://github.com/adammedford/replay-lock#readme");
-assert.deepEqual(packageJson.bugs, { url: "https://github.com/adammedford/replay-lock/issues" });
+assert.equal(packageJson.homepage, "https://github.com/adammedford/a-bide#readme");
+assert.deepEqual(packageJson.bugs, { url: "https://github.com/adammedford/a-bide/issues" });
 assert.equal(packageJson.bin["a-bide"], "./dist/cli.js");
 assert.equal(packageJson.exports["./vite"].default, "./dist/vite-plugin.js");
 assert.equal(packageJson.exports["./vite/runtime"].default, "./dist/runtime.js");
