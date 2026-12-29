@@ -1,6 +1,6 @@
 # Contributing to A/bide
 
-Start with a [GitHub issue](https://github.com/adammedford/replay-lock/issues) for a bug report or proposed change. Include the expected behavior, a minimal reproduction using synthetic data, and the relevant Node and dependency versions. For vulnerabilities, follow [the security policy](SECURITY.md) instead of posting details publicly.
+Start with a [GitHub issue](https://github.com/adammedford/a-bide/issues) for a bug report or proposed change. Include the expected behavior, a minimal reproduction using synthetic data, and the relevant Node and dependency versions. For vulnerabilities, follow [the security policy](SECURITY.md) instead of posting details publicly.
 
 ## Development setup
 

@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-Issues and specs are tracked in GitHub Issues for `adammedford/replay-lock`. See `docs/agents/issue-tracker.md`.
+Issues and specs are tracked in GitHub Issues for `adammedford/a-bide`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
