@@ -68,9 +68,9 @@ try {
   assert.deepEqual(installedManifest, manifest, "the installed manifest must be the packed package manifest");
   assert.equal(installedManifest.license, "MIT");
   assert.equal(installedManifest.private, true, "GitHub publication must not enable npm publication");
-  assert.equal(installedManifest.repository.url, "git+https://github.com/adammedford/replay-lock.git");
-  assert.equal(installedManifest.bugs.url, "https://github.com/adammedford/replay-lock/issues");
-  assert.equal(installedManifest.homepage, "https://github.com/adammedford/replay-lock#readme");
+  assert.equal(installedManifest.repository.url, "git+https://github.com/adammedford/a-bide.git");
+  assert.equal(installedManifest.bugs.url, "https://github.com/adammedford/a-bide/issues");
+  assert.equal(installedManifest.homepage, "https://github.com/adammedford/a-bide#readme");
   assert.match(await readFile(path.join(installed, "LICENSE"), "utf8"), /^MIT License\r?\n/);
   for (const target of exportTargets(installedManifest.exports)) {
     assert.ok((await lstat(path.join(installed, packagePath(target)))).isFile(), `${target} must resolve to an installed file`);
