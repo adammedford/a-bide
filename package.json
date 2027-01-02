@@ -6,11 +6,11 @@
   "description": "Opt-in reviewed characterization cases for Vitest",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adammedford/replay-lock.git"
+    "url": "git+https://github.com/adammedford/a-bide.git"
   },
-  "homepage": "https://github.com/adammedford/replay-lock#readme",
+  "homepage": "https://github.com/adammedford/a-bide#readme",
   "bugs": {
-    "url": "https://github.com/adammedford/replay-lock/issues"
+    "url": "https://github.com/adammedford/a-bide/issues"
   },
   "type": "module",
   "bin": {

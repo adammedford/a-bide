@@ -2,9 +2,9 @@
 
 ## Reporting a vulnerability
 
-Use [GitHub's private vulnerability reporting](https://github.com/adammedford/replay-lock/security/advisories/new) to report a suspected vulnerability. Do not disclose exploit details, credentials, captured values, or private source in a public issue or pull request.
+Use [GitHub's private vulnerability reporting](https://github.com/adammedford/a-bide/security/advisories/new) to report a suspected vulnerability. Do not disclose exploit details, credentials, captured values, or private source in a public issue or pull request.
 
-If private reporting is unavailable, open a [minimal issue](https://github.com/adammedford/replay-lock/issues/new) asking the maintainer for a private reporting channel. Include no vulnerability details or sensitive material; wait for a private channel before sharing them.
+If private reporting is unavailable, open a [minimal issue](https://github.com/adammedford/a-bide/issues/new) asking the maintainer for a private reporting channel. Include no vulnerability details or sensitive material; wait for a private channel before sharing them.
 
 A private report should describe the affected commit, Node and dependency versions, impact, and a minimal reproduction using synthetic data. Do not include live secrets or customer data. If a credential has already been exposed, revoke or rotate it through its provider rather than relying on removal from a report or Git history.
 
