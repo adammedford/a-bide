@@ -106,7 +106,7 @@ test("one explicit acceptance creates one deterministic case and no generated te
     assert.deepEqual(artifact.provenance.runtimeProfile, {
       node: process.version,
       vite: "8.4.6",
-      vitest: "4.1.11",
+      vitest: "4.1.12",
       abide: "0.1.0",
       platform: process.platform,
       architecture: process.arch,

@@ -13,7 +13,7 @@ const cli = path.join(root, "dist", "cli.js");
 const runtimeProfile = {
   node: "v22.12.0",
   vite: "8.2.2",
-  vitest: "4.1.11",
+  vitest: "4.1.12",
   abide: "0.1.0",
   platform: process.platform,
   architecture: process.arch,

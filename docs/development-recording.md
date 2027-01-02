@@ -239,7 +239,7 @@ Recovery marks candidate provenance as partial. It does not reconstruct interrup
 V2 verification statically requalifies locators and current source before invoking a target, then uses a fresh process per case. Browser cases additionally run in headless Chromium with the recorded locale and timezone. Install the optional browser dependencies if omitted, then install the browser executable:
 
 ```sh
-npm install --save-dev @vitest/browser-playwright@4.1.11 playwright@1.63.0
+npm install --save-dev @vitest/browser-playwright@4.1.12 playwright@1.63.0
 npx playwright install chromium
 ```
 

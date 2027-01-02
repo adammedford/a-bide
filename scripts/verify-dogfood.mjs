@@ -40,7 +40,7 @@ const artifacts = await Promise.all(
     assert.match(artifact.provenance.lockfileDigest, /^sha256:[a-f0-9]{64}$/);
     assert.equal(artifact.provenance.runtimeProfile.node, "v22.19.0");
     assert.equal(artifact.provenance.runtimeProfile.vite, "8.4.6");
-    assert.equal(artifact.provenance.runtimeProfile.vitest, "4.1.11");
+    assert.equal(artifact.provenance.runtimeProfile.vitest, "4.1.12");
     assert.equal(artifact.provenance.runtimeProfile.abide, "0.1.0");
     assert.equal(artifact.provenance.captureStatus, "complete");
     return artifact;

@@ -47,7 +47,7 @@ const expected = {
   "magic-string": "1.5.4",
   typescript: "6.0.3",
   vite: "8.4.6",
-  vitest: "4.1.11",
+  vitest: "4.1.12",
   "@types/node": "22.20.8",
   "@jridgewell/sourcemap-codec": "1.5.5",
   c8: "12.0.0",
