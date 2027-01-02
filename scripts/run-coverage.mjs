@@ -17,9 +17,9 @@ const installedVitest = JSON.parse(await readFile(path.join(root, "node_modules"
 assert.equal(manifest.devDependencies.c8, "12.0.0", "c8 must remain exactly pinned");
 assert.equal(lock.packages["node_modules/c8"].version, "12.0.0", "c8 lock must match");
 assert.equal(installed.version, "12.0.0", "installed c8 must match");
-assert.equal(manifest.dependencies.vitest, "4.1.11", "coverage worker protocol requires pinned Vitest 4.1.11");
-assert.equal(lock.packages["node_modules/vitest"].version, "4.1.11", "Vitest lock must match the coverage protocol");
-assert.equal(installedVitest.version, "4.1.11", "installed Vitest must match the coverage protocol");
+assert.equal(manifest.dependencies.vitest, "4.1.12", "coverage worker protocol requires pinned Vitest 4.1.12");
+assert.equal(lock.packages["node_modules/vitest"].version, "4.1.12", "Vitest lock must match the coverage protocol");
+assert.equal(installedVitest.version, "4.1.12", "installed Vitest must match the coverage protocol");
 const npmCli = process.env.npm_execpath;
 assert.ok(npmCli && path.isAbsolute(npmCli) && path.basename(npmCli) === "npm-cli.js", "Run coverage through npm run coverage");
 const before = await sourceDigest();
